@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<title>Nobel Films — অ্যাডমিন ড্যাশবোর্ড / Admin Dashboard (Draft)</title>
+<link rel="stylesheet" href="admin.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">NF</span>
+    <div>
+      <p class="brand-name">Nobel Films</p>
+      <p class="brand-sub">অ্যাডমিন ড্যাশবোর্ড · Admin Dashboard <span class="badge badge-draft">খসড়া / DRAFT</span></p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <span id="mode-badge" class="badge badge-demo">ডেমো মোড / Demo mode</span>
+    <span id="session-badge" class="badge" hidden></span>
+    <button type="button" id="btn-config" class="btn btn-ghost">সংযোগ সেটিংস / Connection</button>
+    <button type="button" id="btn-logout" class="btn btn-ghost" hidden>লগ আউট / Log out</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" role="status" aria-live="polite" hidden></div>
+
+<!-- ============ CONFIG ============ -->
+<section id="view-config" class="panel" hidden aria-labelledby="config-title">
+  <h2 id="config-title">Supabase সংযোগ <span class="en">/ Connection settings</span></h2>
+  <p class="note">কোনো গোপন তথ্য এই ফাইলে নেই। SUPABASE_URL ও ANON_KEY এখানে রানটাইমে দিন; শুধু এই ব্রাউজারের
+    localStorage-এ থাকবে। Anon key পাবলিক — আসল সুরক্ষা সার্ভার-সাইড RLS (Row Level Security)।
+    <span class="en">No secrets are hardcoded. Values are stored only in this browser's localStorage.
+    The anon key is public; real protection is server-side RLS.</span></p>
+  <form id="form-config" autocomplete="off">
+    <label>SUPABASE_URL
+      <input id="cfg-url" type="url" inputmode="url" placeholder="https://xxxx.supabase.co" spellcheck="false">
+    </label>
+    <label>SUPABASE_ANON_KEY
+      <input id="cfg-key" type="password" placeholder="anon (public) key" spellcheck="false" autocomplete="off">
+    </label>
+    <div class="row">
+      <button type="submit" class="btn btn-gold">সংরক্ষণ / Save</button>
+      <button type="button" id="btn-config-clear" class="btn btn-ghost">মুছে ডেমো মোড / Clear &amp; demo</button>
+      <button type="button" id="btn-config-close" class="btn btn-ghost">বন্ধ / Close</button>
+    </div>
+  </form>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<main id="view-login" class="login-wrap">
+  <section class="panel login-card" aria-labelledby="login-title">
+    <h1 id="login-title">লগ ইন <span class="en">/ Sign in</span></h1>
+    <p class="note">ইমেইল + পাসওয়ার্ড, তারপর TOTP (authenticator) যাচাই।
+      Owner কাজের জন্য aal2 (MFA-যাচাইকৃত) সেশন লাগবে — RLS সার্ভারেই তা enforce করে।
+      <span class="en">Email + password, then TOTP. Owner actions require an aal2 session, enforced by RLS.</span></p>
+
+    <form id="form-login" autocomplete="on">
+      <label>ইমেইল / Email
+        <input id="login-email" type="email" required autocomplete="username" inputmode="email">
+      </label>
+      <label>পাসওয়ার্ড / Password
+        <input id="login-password" type="password" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-gold btn-block" id="btn-login">লগ ইন / Sign in</button>
+    </form>
+
+    <form id="form-totp" hidden autocomplete="off">
+      <p class="note" id="totp-note">TOTP কোড দিন / Enter the 6-digit authenticator code.</p>
+      <label>TOTP কোড / Code
+        <input id="totp-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+               autocomplete="one-time-code" required>
+      </label>
+      <div class="row">
+        <button type="submit" class="btn btn-gold">যাচাই / Verify</button>
+        <button type="button" id="btn-totp-skip" class="btn btn-ghost">পরে / Skip (aal1)</button>
+      </div>
+    </form>
+
+    <form id="form-set-password" hidden autocomplete="off">
+      <p class="note"><strong>নতুন পাসওয়ার্ড বসান / Set your password</strong><br>
+      Email link থেকে এসেছেন। শক্ত পাসওয়ার্ড দিন (কমপক্ষে ১২ অক্ষর)। / You arrived from an email link. Choose a strong password (12+ characters).</p>
+      <label>নতুন পাসওয়ার্ড / New password
+        <input id="set-password" type="password" required minlength="12" autocomplete="new-password">
+      </label>
+      <label>আবার পাসওয়ার্ড / Confirm password
+        <input id="set-password-confirm" type="password" required minlength="12" autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn btn-gold btn-block">পাসওয়ার্ড বসান / Set password</button>
+    </form>
+
+    <div id="view-enroll" hidden>
+      <p class="note"><strong>TOTP চালু করুন / Enroll authenticator (বাধ্যতামূলক / mandatory for Owner)</strong><br>
+      Authenticator app দিয়ে QR scan করুন, তারপর ৬ সংখ্যার কোড দিন।</p>
+      <img id="enroll-qr" alt="TOTP QR code" width="220" height="220" hidden>
+      <p class="note small" id="enroll-secret"></p>
+      <form id="form-enroll" autocomplete="off">
+        <label>TOTP কোড / Code
+          <input id="enroll-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+        </label>
+        <button type="submit" class="btn btn-gold btn-block">TOTP যাচাই / Verify &amp; finish</button>
+      </form>
+      <button type="button" id="btn-enroll-start" class="btn btn-ghost btn-block">QR তৈরি করুন / Generate QR</button>
+    </div>
+
+    <hr class="rule">
+    <button type="button" id="btn-demo" class="btn btn-ghost btn-block">
+      ডেমো মোডে দেখুন (লগ ইন ছাড়া) / View demo mode</button>
+    <p class="note small">ডেমো ডেটা শুধু UI দেখার জন্য; সার্ভারে কিছু পাঠানো হয় না।
+      <span class="en">Demo data never leaves this page.</span></p>
+  </section>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="view-app" hidden>
+  <nav class="tabs" aria-label="অ্যাডমিন বিভাগ / Admin sections">
+    <button type="button" class="tab" data-view="docs">প্রামাণ্যচিত্র / Documentaries</button>
+    <button type="button" class="tab" data-view="queue">প্রকাশের সারি / Publish queue</button>
+    <button type="button" class="tab" data-view="sources">তথ্যসূত্র ও প্রমাণ / Sources &amp; evidence</button>
+    <button type="button" class="tab" data-view="homepage">হোমপেজ ফিচার / Homepage</button>
+    <button type="button" class="tab" data-view="corrections">সংশোধনী / Corrections</button>
+    <button type="button" class="tab" data-view="activity">কার্যকলাপ লগ / Activity log</button>
+    <button type="button" class="tab" data-view="retry">রিট্রাই অনুমোদন / Retry approval</button>
+  </nav>
+
+  <main class="content">
+    <!-- Documentaries -->
+    <section id="panel-docs" class="panel" aria-labelledby="docs-title">
+      <div class="panel-head">
+        <h2 id="docs-title">প্রামাণ্যচিত্র <span class="en">/ Documentaries</span></h2>
+        <div class="row">
+          <label class="inline">অবস্থা / Status
+            <select id="filter-status">
+              <option value="">সব / All</option>
+              <option value="draft">খসড়া / Draft</option>
+              <option value="review">পর্যালোচনা / Review</option>
+              <option value="approved">অনুমোদিত / Approved</option>
+              <option value="scheduled">নির্ধারিত / Scheduled</option>
+              <option value="published">প্রকাশিত / Published</option>
+              <option value="unpublished">অপ্রকাশিত / Unpublished</option>
+              <option value="withdrawn">প্রত্যাহার / Withdrawn</option>
+            </select>
+          </label>
+          <button type="button" id="btn-doc-new" class="btn btn-gold">+ নতুন / New</button>
+          <button type="button" id="btn-doc-refresh" class="btn btn-ghost">রিফ্রেশ / Refresh</button>
+        </div>
+      </div>
+      <p class="note" id="docs-note"></p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr>
+            <th>শিরোনাম (বাংলা) / Title BN</th><th>Slug</th><th>তারিখ / Date</th>
+            <th>অবস্থা / Status</th><th>ফিচার্ড / Featured</th><th>তথ্যসূত্র / Sources</th><th>কাজ / Actions</th>
+          </tr></thead>
+          <tbody id="docs-body"></tbody>
+        </table>
+      </div>
+
+      <form id="form-doc" class="editor" hidden aria-labelledby="doc-form-title">
+        <h3 id="doc-form-title">প্রামাণ্যচিত্র সম্পাদনা <span class="en">/ Edit documentary</span></h3>
+        <input type="hidden" id="doc-id">
+        <div class="grid2">
+          <label>শিরোনাম (বাংলা) / Title BN *
+            <input id="doc-title-bn" type="text" required maxlength="300"></label>
+          <label>শিরোনাম (English) / Title EN
+            <input id="doc-title-en" type="text" maxlength="300"></label>
+          <label>Slug * <span class="hint">(a-z, 0-9, -)</span>
+            <input id="doc-slug" type="text" required pattern="[a-z0-9-]+" spellcheck="false"></label>
+          <label>YouTube ID <span class="hint">(11 অক্ষর / chars)</span>
+            <input id="doc-youtube" type="text" maxlength="11" pattern="[A-Za-z0-9_-]{11}" spellcheck="false"></label>
+          <label>প্রকাশের তারিখ / Publish date
+            <input id="doc-date" type="date"></label>
+          <label>অবস্থা / Status
+            <select id="doc-status">
+              <option value="draft">খসড়া / Draft</option>
+              <option value="review">পর্যালোচনা / Review</option>
+              <option value="approved">অনুমোদিত (Owner) / Approved</option>
+              <option value="scheduled">নির্ধারিত / Scheduled</option>
+              <option value="published">প্রকাশিত / Published</option>
+              <option value="unpublished">অপ্রকাশিত / Unpublished</option>
+              <option value="withdrawn">প্রত্যাহার / Withdrawn</option>
+            </select></label>
+          <label>বিবরণ (বাংলা) / Description BN
+            <textarea id="doc-desc-bn" rows="3" maxlength="5000"></textarea></label>
+          <label>বিবরণ (English) / Description EN
+            <textarea id="doc-desc-en" rows="3" maxlength="5000"></textarea></label>
+        </div>
+        <label class="check"><input id="doc-featured" type="checkbox"> হোমপেজে ফিচার্ড / Featured on homepage</label>
+        <p class="note small">অবস্থা বদল: draft → review → approved (শুধু owner, aal2) → publish queue।
+          সার্ভার RLS/trigger-ই শেষ কথা; এই UI শুধু অনুরোধ পাঠায়।
+          <span class="en">Status flow is enforced server-side; this UI only sends requests.</span></p>
+        <div class="row">
+          <button type="submit" class="btn btn-gold">সংরক্ষণ / Save</button>
+          <button type="button" id="btn-doc-review" class="btn">পর্যালোচনায় পাঠান / Send to review</button>
+          <button type="button" id="btn-doc-approve" class="btn">Owner অনুমোদন / Approve</button>
+          <button type="button" id="btn-doc-delete" class="btn btn-danger">মুছুন / Delete</button>
+          <button type="button" id="btn-doc-cancel" class="btn btn-ghost">বাতিল / Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Publish queue -->
+    <section id="panel-queue" class="panel" hidden aria-labelledby="queue-title">
+      <div class="panel-head">
+        <h2 id="queue-title">প্রকাশের সারি <span class="en">/ Publish queue</span></h2>
+        <button type="button" id="btn-queue-refresh" class="btn btn-ghost">রিফ্রেশ / Refresh</button>
+      </div>
+      <p class="note">খসড়া → পর্যালোচনা → owner অনুমোদন → publish job (queued → generating → validating →
+        committing → deploying → confirming → succeeded/failed)।</p>
+      <div id="queue-list" class="cards"></div>
+    </section>
+
+    <!-- Sources & evidence -->
+    <section id="panel-sources" class="panel" hidden aria-labelledby="sources-title">
+      <div class="panel-head">
+        <h2 id="sources-title">তথ্যসূত্র ও প্রমাণ <span class="en">/ Sources &amp; evidence</span></h2>
+        <label class="inline">প্রামাণ্যচিত্র / Documentary
+          <select id="sources-doc"></select></label>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>শিরোনাম / Title</th><th>প্রকাশক / Publisher</th><th>ধরন / Type</th>
+            <th>নির্ভরযোগ্যতা / Reliability</th><th>লিংক / URL</th></tr></thead>
+          <tbody id="sources-body"></tbody>
+        </table>
+      </div>
+      <form id="form-source" class="editor">
+        <h3>নতুন তথ্যসূত্র <span class="en">/ Add source</span></h3>
+        <div class="grid2">
+          <label>শিরোনাম / Title *<input id="src-title" type="text" required maxlength="500"></label>
+          <label>প্রকাশক / Publisher<input id="src-publisher" type="text" maxlength="200"></label>
+          <label>URL (https)<input id="src-url" type="url" pattern="https://.*" placeholder="https://…"></label>
+          <label>ধরন / Type
+            <select id="src-type">
+              <option value="official">সরকারি/প্রাতিষ্ঠানিক / Official</option>
+              <option value="news">সংবাদ / News</option>
+              <option value="document">নথি / Document</option>
+              <option value="interview">সাক্ষাৎকার / Interview</option>
+              <option value="archive">আর্কাইভ / Archive</option>
+              <option value="other">অন্যান্য / Other</option>
+            </select></label>
+          <label>নির্ভরযোগ্যতা / Reliability
+            <select id="src-reliability">
+              <option value="unassessed">অমূল্যায়িত / Unassessed</option>
+              <option value="primary_official">প্রাথমিক সরকারি / Primary official</option>
+              <option value="reputable_secondary">নির্ভরযোগ্য মাধ্যমিক / Reputable secondary</option>
+              <option value="single_source">একক সূত্র / Single source</option>
+              <option value="unreliable">অনির্ভরযোগ্য / Unreliable</option>
+            </select></label>
+          <label>প্রমাণ ফাইল পাথ / Evidence storage path
+            <input id="src-evidence-path" type="text" placeholder="evidence-files/…" spellcheck="false"></label>
+        </div>
+        <p class="note small">প্রমাণ ফাইল শুধু Storage পাথ হিসেবে; যেকোনো URL নয়।
+          <span class="en">Evidence is a Storage object path, never an arbitrary URL.</span></p>
+        <button type="submit" class="btn btn-gold">যোগ করুন / Add</button>
+      </form>
+    </section>
+
+    <!-- Homepage features -->
+    <section id="panel-homepage" class="panel" hidden aria-labelledby="homepage-title">
+      <div class="panel-head">
+        <h2 id="homepage-title">হোমপেজ ফিচার <span class="en">/ Homepage features</span></h2>
+        <button type="button" id="btn-home-save" class="btn btn-gold">ক্রম সংরক্ষণ / Save order</button>
+      </div>
+      <p class="note">ফিচার্ড প্রামাণ্যচিত্রের ক্রম (উপরে/নিচে বোতামে বদলান)। সংরক্ষণে homepage_update job যাবে।
+        <span class="en">Reorder featured items; saving queues a homepage_update job.</span></p>
+      <ol id="home-list" class="home-list"></ol>
+    </section>
+
+    <!-- Corrections -->
+    <section id="panel-corrections" class="panel" hidden aria-labelledby="corr-title">
+      <h2 id="corr-title">সংশোধনী <span class="en">/ Corrections</span></h2>
+      <div id="corr-list" class="cards"></div>
+      <form id="form-correction" class="editor">
+        <h3>নতুন সংশোধনী <span class="en">/ New correction</span></h3>
+        <div class="grid2">
+          <label>প্রামাণ্যচিত্র / Documentary<select id="corr-doc"></select></label>
+          <label>তারিখ / Date<input id="corr-date" type="date"></label>
+          <label>সংশোধনী (বাংলা) / Correction BN *
+            <textarea id="corr-bn" rows="3" required maxlength="5000"></textarea></label>
+          <label>সংশোধনী (English) / Correction EN
+            <textarea id="corr-en" rows="3" maxlength="5000"></textarea></label>
+        </div>
+        <button type="submit" class="btn btn-gold">প্রকাশের জন্য সংরক্ষণ / Save correction</button>
+      </form>
+    </section>
+
+    <!-- Activity log -->
+    <section id="panel-activity" class="panel" hidden aria-labelledby="activity-title">
+      <div class="panel-head">
+        <h2 id="activity-title">কার্যকলাপ লগ <span class="en">/ Activity log</span></h2>
+        <button type="button" id="btn-activity-refresh" class="btn btn-ghost">রিফ্রেশ / Refresh</button>
+      </div>
+      <p class="note">শুধু পড়া যায় — লগ immutable (সার্ভারে update/delete নিষিদ্ধ)।
+        <span class="en">Read-only; logs are immutable server-side.</span></p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>সময় / Time</th><th>কাজ / Action</th><th>বিষয় / Entity</th><th>বিস্তারিত / Detail</th></tr></thead>
+          <tbody id="activity-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Retry approval -->
+    <section id="panel-retry" class="panel" hidden aria-labelledby="retry-title">
+      <h2 id="retry-title">রিট্রাই অনুমোদন তৈরি <span class="en">/ Create retry approval</span></h2>
+      <p class="note warn">শুধু <strong>owner + aal2</strong> (TOTP-যাচাইকৃত) সেশন এই অনুমোদন তৈরি করতে পারে —
+        RLS সার্ভারেই enforce করে। অনুমোদন একবারই ব্যবহারযোগ্য (single-use), নির্দিষ্ট failed job-এর সঙ্গে বাঁধা,
+        মেয়াদ শেষ হলে অকার্যকর। <span class="en">Owner + aal2 only, enforced by RLS. Single-use, job-bound, expiring.</span></p>
+      <form id="form-retry" class="editor">
+        <div class="grid2">
+          <label>Failed publish job<select id="retry-job" required></select></label>
+          <label>মেয়াদ (মিনিট) / Expires in (minutes)
+            <input id="retry-minutes" type="number" min="5" max="1440" value="60" required></label>
+          <label>কারণ / Reason *
+            <textarea id="retry-reason" rows="2" required maxlength="1000"></textarea></label>
+        </div>
+        <label class="check"><input id="retry-confirm" type="checkbox" required>
+          আমি owner হিসেবে এই নির্দিষ্ট job-এর একবার রিট্রাই অনুমোদন করছি /
+          I approve one retry of this specific job as owner</label>
+        <button type="submit" class="btn btn-gold" id="btn-retry-create">অনুমোদন তৈরি / Create approval</button>
+      </form>
+      <div id="retry-result" class="cards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Nobel Films Admin — static draft. সুরক্ষা সার্ভার-সাইড RLS-এ; এই পেজে কোনো secret নেই।
+      <span class="en">Security lives in server-side RLS; this page holds no secrets.</span></p>
+  </footer>
+</div>
+
+<script src="admin.js" defer></script>
+</body>
+</html>
