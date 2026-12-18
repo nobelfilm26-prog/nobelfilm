@@ -1,0 +1,656 @@
+# VERSION phase3-publish-workflow v0.3.4-draft — NOT deployed to any repo.
+# DRAFT ONLY. No production run, no credentials in this file.
+#
+# Flow: claim (HMAC) -> fetch approved documentary (HMAC) -> generate static
+# -> validate -> duplicate-commit check (content hash) -> commit via GitHub
+# App installation token -> Pages deploy (separate job/permissions)
+# -> live hash verification -> final job status update.
+#
+# Permission separation (deliberate):
+#   - publish job: contents:read only. Commit uses a GitHub App installation
+#     token scoped to ONE repo with contents:write + metadata:read only.
+#     The App has NO pages/actions/issues/admin permission.
+#   - deploy job: pages:write + id-token:write + contents:read only, and it
+#     never sees the queue secret or the App private key.
+#   - confirm/report jobs: contents:read only.
+#   - Service-role key NEVER appears in Actions; it lives only in the Edge
+#     Function environment. Actions holds PUBLISH_QUEUE_SECRET + anon key
+#     (public gateway routing key, verify_jwt=false) only.
+#
+# HMAC canonical string — MUST match phase3-edge-function.ts exactly:
+#   POST\n/functions/v1<PATH>\n<TIMESTAMP>\n<REQUEST_ID>\n<RUNNER_ID>\n<SHA256_HEX(raw body bytes)>
+# No trailing newline. Body is hashed as the exact bytes sent
+# (--data-binary). Query strings are never sent (Edge rejects them).
+# Every HTTP call, including retries, uses a NEW x-request-id (nonce).
+#
+# Retry / owner approval: a failed job is NEVER retried by the runner on its
+# own authority. The owner creates a single-use, job-bound, expiring retry
+# approval from an authenticated owner aal2 session (DB RPC
+# create_retry_approval), then dispatches this workflow manually with
+# retry_job_id + retry_approval_id. The runner supplies only those two IDs;
+# approved_by/approved_at/aal are never runner input and are verified in DB.
+name: Nobel Films Publish Queue (draft)
+
+"on":
+  schedule:
+    # Target interval 15 minutes. GitHub cron is NOT guaranteed: runs may be
+    # delayed or dropped; a queued job simply waits for the next run.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      retry_job_id:
+        description: "Failed job UUID to requeue (requires owner approval below)"
+        required: false
+        type: string
+      retry_approval_id:
+        description: "Single-use retry approval UUID created by owner aal2 session"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-queue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Claim, generate, validate, commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      no_job: ${{ steps.claim.outputs.no_job }}
+      job_id: ${{ steps.claim.outputs.job_id }}
+      lease_token: ${{ steps.claim.outputs.lease_token }}
+      slug: ${{ steps.generate.outputs.slug }}
+      content_hash: ${{ steps.generate.outputs.content_hash }}
+      file_sha256: ${{ steps.generate.outputs.file_sha256 }}
+      commit_sha: ${{ steps.commit.outputs.commit_sha }}
+      prev_commit_sha: ${{ steps.commit.outputs.prev_commit_sha }}
+      no_change: ${{ steps.dupcheck.outputs.no_change }}
+    env:
+      EDGE_BASE: ${{ secrets.PUBLISH_EDGE_BASE }}        # https://<ref>.supabase.co/functions/v1
+      QUEUE_SECRET: ${{ secrets.PUBLISH_QUEUE_SECRET }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }} # public routing key only
+      RUNNER_ID: gha-${{ github.run_id }}-${{ github.run_attempt }}
+      STATE_FILE: ${{ runner.temp }}/publish-state.env
+    steps:
+      - name: Checkout site repo (full history for duplicate-commit check)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Edge HMAC helper
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/edge.sh" <<'EOS'
+          # call_edge <path> <body-file> <out-file> -> prints HTTP status code.
+          # Canonical: POST\n/functions/v1<path>\n<ts>\n<request-id>\n<runner-id>\n<sha256hex(raw body)>
+          call_edge() {
+            local path="$1" body="$2" out="$3"
+            local ts req hash canon sig code
+            ts=$(date +%s)
+            req=$(cat /proc/sys/kernel/random/uuid)
+            hash=$(sha256sum "$body" | cut -d' ' -f1)
+            canon=$(printf 'POST\n/functions/v1%s\n%s\n%s\n%s\n%s' "$path" "$ts" "$req" "$RUNNER_ID" "$hash")
+            sig=$(printf '%s' "$canon" | openssl dgst -sha256 -hmac "$QUEUE_SECRET" | awk '{print $NF}')
+            code=$(curl -sS --max-time 15 -o "$out" -w '%{http_code}' -X POST "$EDGE_BASE$path" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H 'content-type: application/json' -H "x-timestamp: $ts" \
+              -H "x-request-id: $req" -H "x-runner-id: $RUNNER_ID" -H "x-signature: $sig" \
+              --data-binary "@$body") || code=000
+            echo "$code"
+          }
+          # update_status <status> [extra-json-object] ; lease-checked in DB.
+          update_status() {
+            local status="$1" extra="${2:-{\}}"
+            set -a; . "$STATE_FILE"; set +a
+            python3 - "$status" "$extra" <<'PY'
+          import json, os, sys
+          body = {"job_id": os.environ["JOB_ID"], "lease_token": os.environ["LEASE_TOKEN"],
+                  "status": sys.argv[1]}
+          body.update(json.loads(sys.argv[2]))
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "update-body.json"), "w") as f:
+              f.write(json.dumps(body, separators=(",", ":")))
+          PY
+            local code
+            code=$(call_edge /publish-queue/update "$RUNNER_TEMP/update-body.json" "$RUNNER_TEMP/update-out.json")
+            [ "$code" = 200 ] || { echo "status update '$status' failed: HTTP $code"; return 1; }
+            sed -i "s/^CURRENT_STAGE=.*/CURRENT_STAGE=$status/" "$STATE_FILE" || true
+          }
+          # Heartbeat: same-status update every 240s (lease is 900s, DB extends
+          # it on every update). Stop BEFORE any stage transition so a late
+          # heartbeat can never send a now-invalid transition.
+          heartbeat_start() {
+            # trap kills the sleep child too, so stopping never leaves an
+            # orphan holding the step's stdout open.
+            ( trap 'kill $(jobs -p) 2>/dev/null; exit 0' TERM
+              while :; do sleep 240 & wait $!; update_status "$1" || exit 1; done ) &
+            echo $! > "$RUNNER_TEMP/heartbeat.pid"
+          }
+          heartbeat_stop() {
+            if [ -f "$RUNNER_TEMP/heartbeat.pid" ]; then
+              kill "$(cat "$RUNNER_TEMP/heartbeat.pid")" 2>/dev/null || true
+              rm -f "$RUNNER_TEMP/heartbeat.pid"
+            fi
+          }
+          EOS
+          echo "helper installed"
+
+      - name: Owner-approved retry requeue (manual dispatch only)
+        if: inputs.retry_job_id != '' || inputs.retry_approval_id != ''
+        env:
+          RETRY_JOB_ID: ${{ inputs.retry_job_id }}
+          RETRY_APPROVAL_ID: ${{ inputs.retry_approval_id }}
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          # Both IDs or neither; approval itself was created by the owner aal2
+          # session in the admin/DB. Runner cannot create or forge it.
+          [ -n "$RETRY_JOB_ID" ] && [ -n "$RETRY_APPROVAL_ID" ] || {
+            echo "retry_job_id and retry_approval_id must be given together"; exit 1; }
+          python3 - <<'PY'
+          import json, os
+          body = {"job_id": os.environ["RETRY_JOB_ID"],
+                  "retry_approval_id": os.environ["RETRY_APPROVAL_ID"]}
+          open(os.path.join(os.environ["RUNNER_TEMP"], "retry-body.json"), "w").write(
+              json.dumps(body, separators=(",", ":")))
+          PY
+          code=$(call_edge /publish-queue/retry "$RUNNER_TEMP/retry-body.json" "$RUNNER_TEMP/retry-out.json")
+          [ "$code" = 200 ] || { echo "retry requeue refused: HTTP $code (approval invalid/used/expired?)"; exit 1; }
+          echo "job requeued under owner approval; claiming next"
+
+      - name: Claim job (HMAC signed)
+        id: claim
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          printf '{}' > "$RUNNER_TEMP/claim-body.json"
+          code=$(call_edge /publish-queue/claim "$RUNNER_TEMP/claim-body.json" "$RUNNER_TEMP/job.json")
+          if [ "$code" = 204 ]; then
+            echo "no queued job"
+            echo "no_job=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          [ "$code" = 200 ] || { echo "claim failed: HTTP $code"; exit 1; }
+          python3 - <<'PY'
+          import json, os, uuid
+          job = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "job.json")))
+          for k in ("job_id", "documentary_id", "lease_token", "idempotency_key"):
+              assert job.get(k), f"claim response missing {k}"
+          uuid.UUID(job["job_id"]); uuid.UUID(job["documentary_id"]); uuid.UUID(job["lease_token"])
+          with open(os.environ["STATE_FILE"], "w") as f:
+              f.write(f"JOB_ID={job['job_id']}\nDOCUMENTARY_ID={job['documentary_id']}\n")
+              f.write(f"LEASE_TOKEN={job['lease_token']}\nIDEMPOTENCY_KEY={job['idempotency_key']}\n")
+              f.write("CURRENT_STAGE=generating\nDONE=0\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"no_job=false\njob_id={job['job_id']}\nlease_token={job['lease_token']}\n")
+          print(f"claimed job {job['job_id']} attempt {job.get('attempt')}")
+          PY
+          # Lease token must never appear in logs.
+          lease=$(grep '^LEASE_TOKEN=' "$STATE_FILE" | cut -d= -f2)
+          echo "::add-mask::$lease"
+
+      - name: Fetch approved documentary (HMAC, lease-checked)
+        if: steps.claim.outputs.no_job == 'false'
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          set -a; . "$STATE_FILE"; set +a
+          python3 - <<'PY'
+          import json, os
+          body = {"job_id": os.environ["JOB_ID"], "documentary_id": os.environ["DOCUMENTARY_ID"],
+                  "lease_token": os.environ["LEASE_TOKEN"]}
+          open(os.path.join(os.environ["RUNNER_TEMP"], "doc-body.json"), "w").write(
+              json.dumps(body, separators=(",", ":")))
+          PY
+          code=$(call_edge /publish-queue/documentary "$RUNNER_TEMP/doc-body.json" "$RUNNER_TEMP/documentary.json")
+          [ "$code" = 200 ] || { echo "approved-content fetch failed: HTTP $code"; exit 1; }
+          echo "approved documentary fetched ($(wc -c < "$RUNNER_TEMP/documentary.json") bytes)"
+
+      - name: Generate static page from approved content
+        id: generate
+        if: steps.claim.outputs.no_job == 'false'
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          set -a; . "$STATE_FILE"; set +a
+          update_status generating
+          heartbeat_start generating
+          trap heartbeat_stop EXIT
+          python3 - <<'PY'
+          import hashlib, html, json, os, re, sys
+          doc = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "documentary.json")))
+          slug = doc.get("slug", "")
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,79}", slug or ""):
+              sys.exit(f"invalid slug: {slug!r}")
+          trans = {t.get("lang"): t for t in doc.get("translations", [])}
+          for lang in ("bn", "en"):
+              if not (trans.get(lang) or {}).get("title"):
+                  sys.exit(f"missing {lang} title in approved content")
+          # Approved body_html is owner content, but never emit active content.
+          for lang, t in trans.items():
+              body = t.get("body_html") or ""
+              if re.search(r"<\s*(script|iframe|object|embed|form)\b|on\w+\s*=|javascript\s*:",
+                           body, re.I):
+                  sys.exit(f"active content rejected in {lang} body_html")
+          # content_hash = SHA-256 of canonical approved JSON (duplicate check
+          # and live verification both key off this value).
+          canon = json.dumps(doc, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+          content_hash = hashlib.sha256(canon.encode("utf-8")).hexdigest()
+          bn, en = trans["bn"], trans["en"]
+          page = f"""<!DOCTYPE html>
+          <html lang="bn">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>{html.escape(bn['title'])} | {html.escape(en['title'])} | Nobel Films</title>
+          <meta name="description" content="{html.escape(bn.get('seo_description') or bn.get('description') or '')}">
+          <meta name="publish-content-hash" content="{content_hash}">
+          </head>
+          <body>
+          <main>
+          <h1>{html.escape(bn['title'])}</h1>
+          <h2 lang="en">{html.escape(en['title'])}</h2>
+          <section lang="bn">{bn.get('body_html') or ''}</section>
+          <section lang="en">{en.get('body_html') or ''}</section>
+          </main>
+          </body>
+          </html>
+          """
+          os.makedirs("films", exist_ok=True)
+          os.makedirs(".publish", exist_ok=True)
+          path = f"films/{slug}.html"
+          with open(path, "w", encoding="utf-8") as f:
+              f.write(page)
+          file_sha = hashlib.sha256(page.encode("utf-8")).hexdigest()
+          manifest = {"slug": slug, "content_hash": content_hash, "file_sha256": file_sha,
+                      "idempotency_key": os.environ["IDEMPOTENCY_KEY"]}
+          with open(f".publish/{slug}.json", "w", encoding="utf-8") as f:
+              f.write(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"slug={slug}\ncontent_hash={content_hash}\nfile_sha256={file_sha}\n")
+          print(f"generated {path} content_hash={content_hash}")
+          PY
+          heartbeat_stop
+          trap - EXIT
+
+      - name: Validate generated page
+        if: steps.claim.outputs.no_job == 'false'
+        env:
+          SLUG: ${{ steps.generate.outputs.slug }}
+          CONTENT_HASH: ${{ steps.generate.outputs.content_hash }}
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          update_status validating
+          heartbeat_start validating
+          trap heartbeat_stop EXIT
+          python3 - <<'PY'
+          import hashlib, json, os, re, sys
+          slug, want = os.environ["SLUG"], os.environ["CONTENT_HASH"]
+          page = open(f"films/{slug}.html", encoding="utf-8").read()
+          errors = []
+          if f'name="publish-content-hash" content="{want}"' not in page:
+              errors.append("content-hash meta missing/mismatched")
+          if re.search(r"<\s*script\b", page, re.I):
+              errors.append("script tag present")
+          if "<title>" not in page or "</html>" not in page:
+              errors.append("page structure incomplete")
+          if len(page.encode("utf-8")) > 2_000_000:
+              errors.append("page over 2 MB")
+          manifest = json.load(open(f".publish/{slug}.json"))
+          if manifest["content_hash"] != want:
+              errors.append("manifest content_hash mismatch")
+          actual = hashlib.sha256(page.encode("utf-8")).hexdigest()
+          if actual != manifest["file_sha256"]:
+              errors.append("manifest file_sha256 mismatch")
+          # Internal absolute links must resolve to files in the repo.
+          for href in re.findall(r'href="(/[^"#]*)"', page):
+              target = href.lstrip("/") or "index.html"
+              if not os.path.exists(target):
+                  errors.append(f"broken internal link: {href}")
+          if errors:
+              sys.exit("validation failed: " + "; ".join(errors))
+          print("validation OK")
+          PY
+          heartbeat_stop
+          trap - EXIT
+
+      - name: Duplicate-commit check (content hash / no-change)
+        id: dupcheck
+        if: steps.claim.outputs.no_job == 'false'
+        env:
+          SLUG: ${{ steps.generate.outputs.slug }}
+          CONTENT_HASH: ${{ steps.generate.outputs.content_hash }}
+        run: |
+          set -euo pipefail
+          . "$STATE_FILE"
+          no_change=false
+          # Same idempotency key already committed -> reuse that commit.
+          if git log --format=%H --grep="idempotency-key: $IDEMPOTENCY_KEY" -1 2>/dev/null | grep -q .; then
+            echo "idempotency key already committed; duplicate commit prevented"
+            no_change=true
+          # Generated files identical to HEAD (same content hash) -> no commit.
+          elif git diff --quiet -- "films/$SLUG.html" ".publish/$SLUG.json" \
+               && git ls-files --error-unmatch "films/$SLUG.html" >/dev/null 2>&1; then
+            echo "content hash $CONTENT_HASH already in repo; no-change, commit skipped"
+            no_change=true
+          fi
+          echo "no_change=$no_change" >> "$GITHUB_OUTPUT"
+
+      - name: Mint GitHub App installation token (single repo, contents:write)
+        id: app-token
+        if: steps.claim.outputs.no_job == 'false' && steps.dupcheck.outputs.no_change == 'false'
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.PUBLISH_GH_APP_ID }}
+          private-key: ${{ secrets.PUBLISH_GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Commit generated files via GitHub App token
+        id: commit
+        if: steps.claim.outputs.no_job == 'false'
+        env:
+          SLUG: ${{ steps.generate.outputs.slug }}
+          CONTENT_HASH: ${{ steps.generate.outputs.content_hash }}
+          NO_CHANGE: ${{ steps.dupcheck.outputs.no_change }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          set -a; . "$STATE_FILE"; set +a
+          prev=$(git rev-parse HEAD)
+          export PREV_SHA="$prev"
+          echo "prev_commit_sha=$prev" >> "$GITHUB_OUTPUT"
+          extra=$(python3 - <<'PY'
+          import json, os
+          print(json.dumps({"prev_commit": os.environ["PREV_SHA"],
+                            "hash": os.environ["CONTENT_HASH"]}))
+          PY
+          )
+          update_status committing "$extra"
+          if [ "$NO_CHANGE" = "true" ]; then
+            echo "no-change: commit skipped, HEAD $prev stands"
+            echo "commit_sha=$prev" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "nobel-films-publish[bot]"
+          git config user.email "nobel-films-publish[bot]@users.noreply.github.com"
+          git add -- "films/$SLUG.html" ".publish/$SLUG.json"
+          if git diff --cached --quiet; then
+            echo "nothing staged after add; treating as no-change"
+            echo "commit_sha=$prev" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "publish: $SLUG" \
+            -m "content-hash: $CONTENT_HASH" \
+            -m "idempotency-key: $IDEMPOTENCY_KEY"
+          # Push with the App token only (never GITHUB_TOKEN contents:write).
+          git push "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          sha=$(git rev-parse HEAD)
+          echo "commit_sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "committed $sha (prev $prev)"
+
+      - name: Mark deploying and stage Pages artifact
+        if: steps.claim.outputs.no_job == 'false'
+        env:
+          COMMIT_SHA: ${{ steps.commit.outputs.commit_sha }}
+          PREV_SHA: ${{ steps.commit.outputs.prev_commit_sha }}
+          CONTENT_HASH: ${{ steps.generate.outputs.content_hash }}
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          extra=$(python3 - <<'PY'
+          import json, os
+          print(json.dumps({"commit": os.environ["COMMIT_SHA"],
+                            "prev_commit": os.environ["PREV_SHA"],
+                            "hash": os.environ["CONTENT_HASH"]}))
+          PY
+          )
+          update_status deploying "$extra"
+          rm -rf _site
+          mkdir _site
+          rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
+          echo "artifact staged: $(find _site -type f | wc -l) files"
+
+      - name: Upload Pages artifact
+        if: steps.claim.outputs.no_job == 'false'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Report failure to queue (owner approval required for retry)
+        if: failure() && steps.claim.outputs.no_job == 'false'
+        run: |
+          set -uo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          heartbeat_stop
+          [ -f "$STATE_FILE" ] || exit 0
+          . "$STATE_FILE"
+          [ "${DONE:-0}" = 1 ] && exit 0
+          stage="${CURRENT_STAGE:-generating}"
+          case "$stage" in generating|validating|committing|deploying|confirming) ;; *) stage=generating;; esac
+          extra=$(python3 - "$stage" <<'PY'
+          import json, os, sys
+          print(json.dumps({"error_stage": sys.argv[1],
+                            "error": f"workflow run {os.environ['GITHUB_RUN_ID']} failed at {sys.argv[1]}"}))
+          PY
+          )
+          update_status failed "$extra" || echo "failure status update also failed; lease expiry will reclaim"
+          {
+            echo "## Publish job failed at stage: $stage"
+            echo "Retry needs OWNER approval: create a retry approval from the owner"
+            echo "aal2 session (create_retry_approval), then re-dispatch this workflow"
+            echo "with retry_job_id + retry_approval_id. The runner cannot self-approve."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: publish
+    if: needs.publish.outputs.no_job == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Pages deploy permissions live ONLY in this job, separate from the
+    # GitHub App commit token and from the queue secret.
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  confirm:
+    name: Verify live hash and close job
+    needs: [publish, deploy]
+    if: needs.publish.outputs.no_job == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      EDGE_BASE: ${{ secrets.PUBLISH_EDGE_BASE }}
+      QUEUE_SECRET: ${{ secrets.PUBLISH_QUEUE_SECRET }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      RUNNER_ID: gha-${{ github.run_id }}-${{ github.run_attempt }}
+      STATE_FILE: ${{ runner.temp }}/publish-state.env
+      SITE_BASE: ${{ vars.PUBLISH_SITE_BASE }}   # e.g. https://<owner>.github.io/<repo>
+      SLUG: ${{ needs.publish.outputs.slug }}
+      CONTENT_HASH: ${{ needs.publish.outputs.content_hash }}
+      FILE_SHA256: ${{ needs.publish.outputs.file_sha256 }}
+      COMMIT_SHA: ${{ needs.publish.outputs.commit_sha }}
+      PREV_SHA: ${{ needs.publish.outputs.prev_commit_sha }}
+    steps:
+      - name: Restore job state and Edge helper
+        env:
+          JOB_ID: ${{ needs.publish.outputs.job_id }}
+          LEASE_TOKEN: ${{ needs.publish.outputs.lease_token }}
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$LEASE_TOKEN"
+          {
+            echo "JOB_ID=$JOB_ID"
+            echo "LEASE_TOKEN=$LEASE_TOKEN"
+            echo "CURRENT_STAGE=confirming"
+            echo "DONE=0"
+          } > "$STATE_FILE"
+          cat > "$RUNNER_TEMP/edge.sh" <<'EOS'
+          call_edge() {
+            local path="$1" body="$2" out="$3"
+            local ts req hash canon sig code
+            ts=$(date +%s)
+            req=$(cat /proc/sys/kernel/random/uuid)
+            hash=$(sha256sum "$body" | cut -d' ' -f1)
+            canon=$(printf 'POST\n/functions/v1%s\n%s\n%s\n%s\n%s' "$path" "$ts" "$req" "$RUNNER_ID" "$hash")
+            sig=$(printf '%s' "$canon" | openssl dgst -sha256 -hmac "$QUEUE_SECRET" | awk '{print $NF}')
+            code=$(curl -sS --max-time 15 -o "$out" -w '%{http_code}' -X POST "$EDGE_BASE$path" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "authorization: Bearer $SUPABASE_ANON_KEY" \
+              -H 'content-type: application/json' -H "x-timestamp: $ts" \
+              -H "x-request-id: $req" -H "x-runner-id: $RUNNER_ID" -H "x-signature: $sig" \
+              --data-binary "@$body") || code=000
+            echo "$code"
+          }
+          update_status() {
+            local status="$1" extra="${2:-{\}}"
+            set -a; . "$STATE_FILE"; set +a
+            python3 - "$status" "$extra" <<'PY'
+          import json, os, sys
+          body = {"job_id": os.environ["JOB_ID"], "lease_token": os.environ["LEASE_TOKEN"],
+                  "status": sys.argv[1]}
+          body.update(json.loads(sys.argv[2]))
+          with open(os.path.join(os.environ["RUNNER_TEMP"], "update-body.json"), "w") as f:
+              f.write(json.dumps(body, separators=(",", ":")))
+          PY
+            local code
+            code=$(call_edge /publish-queue/update "$RUNNER_TEMP/update-body.json" "$RUNNER_TEMP/update-out.json")
+            [ "$code" = 200 ] || { echo "status update '$status' failed: HTTP $code"; return 1; }
+            sed -i "s/^CURRENT_STAGE=.*/CURRENT_STAGE=$status/" "$STATE_FILE" || true
+          }
+          heartbeat_start() {
+            # trap kills the sleep child too, so stopping never leaves an
+            # orphan holding the step's stdout open.
+            ( trap 'kill $(jobs -p) 2>/dev/null; exit 0' TERM
+              while :; do sleep 240 & wait $!; update_status "$1" || exit 1; done ) &
+            echo $! > "$RUNNER_TEMP/heartbeat.pid"
+          }
+          heartbeat_stop() {
+            if [ -f "$RUNNER_TEMP/heartbeat.pid" ]; then
+              kill "$(cat "$RUNNER_TEMP/heartbeat.pid")" 2>/dev/null || true
+              rm -f "$RUNNER_TEMP/heartbeat.pid"
+            fi
+          }
+          EOS
+
+      - name: Verify live page hash, then mark succeeded
+        run: |
+          set -euo pipefail
+          . "$RUNNER_TEMP/edge.sh"
+          . "$STATE_FILE"
+          update_status confirming
+          heartbeat_start confirming
+          trap heartbeat_stop EXIT
+          url="${SITE_BASE%/}/films/$SLUG.html"
+          ok=0
+          # Poll for CDN propagation; live bytes must hash to the generated
+          # file and carry the approved content-hash meta.
+          for attempt in $(seq 1 12); do
+            if curl -fsS --max-time 15 -o "$RUNNER_TEMP/live.html" "$url"; then
+              live_sha=$(sha256sum "$RUNNER_TEMP/live.html" | cut -d' ' -f1)
+              if [ "$live_sha" = "$FILE_SHA256" ] \
+                 && grep -q "name=\"publish-content-hash\" content=\"$CONTENT_HASH\"" "$RUNNER_TEMP/live.html"; then
+                ok=1; echo "live hash verified on attempt $attempt"; break
+              fi
+              echo "attempt $attempt: live hash $live_sha != expected $FILE_SHA256"
+            else
+              echo "attempt $attempt: live fetch failed"
+            fi
+            sleep 20
+          done
+          heartbeat_stop
+          trap - EXIT
+          if [ "$ok" != 1 ]; then
+            extra=$(python3 - <<'PY'
+          import json
+          print(json.dumps({"error_stage": "confirming",
+                            "error": "live content hash mismatch after deploy"}))
+          PY
+            )
+            update_status failed "$extra" || true
+            echo "live verification failed; job marked failed (owner approval needed to retry)"
+            exit 1
+          fi
+          extra=$(python3 - <<'PY'
+          import json, os
+          print(json.dumps({"commit": os.environ["COMMIT_SHA"],
+                            "prev_commit": os.environ["PREV_SHA"],
+                            "hash": os.environ["CONTENT_HASH"],
+                            "deployment": f"gha-{os.environ['GITHUB_RUN_ID']}"}))
+          PY
+          )
+          update_status succeeded "$extra"
+          sed -i 's/^DONE=.*/DONE=1/' "$STATE_FILE"
+          echo "job succeeded: $SLUG live at $url"
+
+  report-deploy-failure:
+    name: Mark job failed if Pages deploy failed
+    needs: [publish, deploy]
+    if: always() && needs.publish.outputs.no_job == 'false' && needs.deploy.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      EDGE_BASE: ${{ secrets.PUBLISH_EDGE_BASE }}
+      QUEUE_SECRET: ${{ secrets.PUBLISH_QUEUE_SECRET }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      RUNNER_ID: gha-${{ github.run_id }}-${{ github.run_attempt }}
+      STATE_FILE: ${{ runner.temp }}/publish-state.env
+      JOB_ID: ${{ needs.publish.outputs.job_id }}
+      LEASE_TOKEN: ${{ needs.publish.outputs.lease_token }}
+    steps:
+      - name: Update job status to failed (deploying)
+        run: |
+          set -euo pipefail
+          echo "::add-mask::$LEASE_TOKEN"
+          printf 'JOB_ID=%s\nLEASE_TOKEN=%s\nCURRENT_STAGE=deploying\nDONE=0\n' \
+            "$JOB_ID" "$LEASE_TOKEN" > "$STATE_FILE"
+          # Inline signed /update (same canonical string as everywhere else).
+          python3 - <<'PY'
+          import json, os
+          body = {"job_id": os.environ["JOB_ID"], "lease_token": os.environ["LEASE_TOKEN"],
+                  "status": "failed", "error_stage": "deploying",
+                  "error": f"Pages deploy failed in run {os.environ['GITHUB_RUN_ID']}"}
+          open(os.path.join(os.environ["RUNNER_TEMP"], "update-body.json"), "w").write(
+              json.dumps(body, separators=(",", ":")))
+          PY
+          body="$RUNNER_TEMP/update-body.json"
+          ts=$(date +%s); req=$(cat /proc/sys/kernel/random/uuid)
+          hash=$(sha256sum "$body" | cut -d' ' -f1)
+          canon=$(printf 'POST\n/functions/v1%s\n%s\n%s\n%s\n%s' "/publish-queue/update" "$ts" "$req" "$RUNNER_ID" "$hash")
+          sig=$(printf '%s' "$canon" | openssl dgst -sha256 -hmac "$QUEUE_SECRET" | awk '{print $NF}')
+          code=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' -X POST "$EDGE_BASE/publish-queue/update" \
+            -H "apikey: $SUPABASE_ANON_KEY" -H "authorization: Bearer $SUPABASE_ANON_KEY" \
+            -H 'content-type: application/json' -H "x-timestamp: $ts" \
+            -H "x-request-id: $req" -H "x-runner-id: $RUNNER_ID" -H "x-signature: $sig" \
+            --data-binary "@$body")
+          echo "failure update HTTP $code"
+          {
+            echo "## Pages deploy failed"
+            echo "Retry needs OWNER approval (owner aal2 create_retry_approval), then"
+            echo "re-dispatch with retry_job_id + retry_approval_id."
+          } >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = 200 ]
