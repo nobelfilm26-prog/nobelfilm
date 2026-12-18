@@ -1,119 +1,247 @@
 {
   "generated": "2026-12-19",
-  "note": "Extracted from existing film pages; unknown=pending",
+  "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
       "slug": "2026-12-13-punch",
-      "date": "2026-12-13",
       "title_bn": "শেষবারও ‘মা’-কেই পাশে পেয়েছিল পাঞ্চ",
       "title_en": "pending",
       "youtube": "https://youtu.be/SsA99ioy6AQ",
       "page": "films/2026-12-13-punch.html",
-      "category_bn": "মানবিক গল্প",
-      "category_en": "Human Story",
       "tags": [
         "পাঞ্চ",
         "প্রাণী"
       ],
-      "sources_count": 15,
-      "thumbnail": "https://i.ytimg.com/vi/SsA99ioy6AQ/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/SsA99ioy6AQ/hqdefault.jpg",
+      "id": "nf-2026-12-13-punch",
+      "youtube_id": "SsA99ioy6AQ",
+      "publish_date": "2026-12-13",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "মানবিক গল্প",
+        "en": "Human Story"
+      },
+      "sources": {
+        "count": 15,
+        "detail_page": "films/2026-12-13-punch.html#sources"
+      },
+      "related": [
+        "2026-12-15-guo-gangtang"
+      ],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-13-punch.html",
+        "title_bn": "শেষবারও ‘মা’-কেই পাশে পেয়েছিল পাঞ্চ",
+        "title_en": "pending"
+      }
     },
     {
       "slug": "2026-12-14-hasina-diplomacy",
-      "date": "2026-12-14",
       "title_bn": "তিন পরাশক্তি, এক শেখ হাসিনা — ১৫ বছরের ভারসাম্য ভাঙল কেন?",
       "title_en": "pending",
       "youtube": "https://youtu.be/2QqhkuF3gFs",
       "page": "films/2026-12-14-hasina-diplomacy.html",
-      "category_bn": "রাজনীতি ও কূটনীতি",
-      "category_en": "Politics & Diplomacy",
       "tags": [
         "শেখ হাসিনা",
         "কূটনীতি"
       ],
-      "sources_count": 15,
-      "thumbnail": "https://i.ytimg.com/vi/2QqhkuF3gFs/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/2QqhkuF3gFs/hqdefault.jpg",
+      "id": "nf-2026-12-14-hasina-diplomacy",
+      "youtube_id": "2QqhkuF3gFs",
+      "publish_date": "2026-12-14",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "রাজনীতি ও কূটনীতি",
+        "en": "Politics & Diplomacy"
+      },
+      "sources": {
+        "count": 15,
+        "detail_page": "films/2026-12-14-hasina-diplomacy.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-14-hasina-diplomacy.html",
+        "title_bn": "তিন পরাশক্তি, এক শেখ হাসিনা — ১৫ বছরের ভারসাম্য ভাঙল কেন?",
+        "title_en": "pending"
+      }
     },
     {
       "slug": "2026-12-15-guo-gangtang",
-      "date": "2026-12-15",
       "title_bn": "২৪ বছর মোটরসাইকেলে ছেলেকে খুঁজলেন বাবা",
       "title_en": "pending",
       "youtube": "https://youtu.be/_CbX01dyO38",
       "page": "films/2026-12-15-guo-gangtang.html",
-      "category_bn": "মানবিক গল্প",
-      "category_en": "Human Story",
       "tags": [
         "গুও গাংতাং",
         "পরিবার"
       ],
-      "sources_count": 15,
-      "thumbnail": "https://i.ytimg.com/vi/_CbX01dyO38/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/_CbX01dyO38/hqdefault.jpg",
+      "id": "nf-2026-12-15-guo-gangtang",
+      "youtube_id": "_CbX01dyO38",
+      "publish_date": "2026-12-15",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "মানবিক গল্প",
+        "en": "Human Story"
+      },
+      "sources": {
+        "count": 15,
+        "detail_page": "films/2026-12-15-guo-gangtang.html#sources"
+      },
+      "related": [
+        "2026-12-13-punch"
+      ],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-15-guo-gangtang.html",
+        "title_bn": "২৪ বছর মোটরসাইকেলে ছেলেকে খুঁজলেন বাবা",
+        "title_en": "pending"
+      }
     },
     {
       "slug": "2026-12-16-yahya",
-      "date": "2026-12-16",
       "title_bn": "শকুনটা পথ আটকেছিল — ইয়াহিয়ার শেষ ১৪ দিন | বিজয় দিবসের প্রামাণ্যচিত্র",
       "title_en": "pending",
       "youtube": "https://youtu.be/VYeRS7LVCcA",
       "page": "films/2026-12-16-yahya.html",
-      "category_bn": "ইতিহাস",
-      "category_en": "History",
       "tags": [
         "মুক্তিযুদ্ধ",
         "বিজয় দিবস",
         "ইয়াহিয়া"
       ],
-      "sources_count": 15,
-      "thumbnail": "https://i.ytimg.com/vi/VYeRS7LVCcA/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/VYeRS7LVCcA/hqdefault.jpg",
+      "id": "nf-2026-12-16-yahya",
+      "youtube_id": "VYeRS7LVCcA",
+      "publish_date": "2026-12-16",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "ইতিহাস",
+        "en": "History"
+      },
+      "sources": {
+        "count": 15,
+        "detail_page": "films/2026-12-16-yahya.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-16-yahya.html",
+        "title_bn": "শকুনটা পথ আটকেছিল — ইয়াহিয়ার শেষ ১৪ দিন | বিজয় দিবসের প্রামাণ্যচিত্র",
+        "title_en": "pending"
+      }
     },
     {
       "slug": "2026-12-17-adult-industry",
-      "date": "2026-12-17",
       "title_bn": "এক কোটি ভিডিও মুছল কেন? অ্যাডাল্ট ইন্ডাস্ট্রির নথিভুক্ত সত্য | Nobel Films",
       "title_en": "pending",
       "youtube": "https://youtu.be/_mnG5kdsXn8",
       "page": "films/2026-12-17-adult-industry.html",
-      "category_bn": "অনুসন্ধান",
-      "category_en": "Investigation",
       "tags": [
         "নথি",
         "নীতি"
       ],
-      "sources_count": 15,
-      "thumbnail": "https://i.ytimg.com/vi/_mnG5kdsXn8/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/_mnG5kdsXn8/hqdefault.jpg",
+      "id": "nf-2026-12-17-adult-industry",
+      "youtube_id": "_mnG5kdsXn8",
+      "publish_date": "2026-12-17",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 15,
+        "detail_page": "films/2026-12-17-adult-industry.html#sources"
+      },
+      "related": [
+        "2026-12-18-bnp-corruption"
+      ],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-17-adult-industry.html",
+        "title_bn": "এক কোটি ভিডিও মুছল কেন? অ্যাডাল্ট ইন্ডাস্ট্রির নথিভুক্ত সত্য | Nobel Films",
+        "title_en": "pending"
+      }
     },
     {
       "slug": "2026-12-18-bnp-corruption",
-      "date": "2026-12-18",
       "title_bn": "বিএনপির দুর্নীতি: হাওয়া ভবনের টাকা সিঙ্গাপুরে? | BNP Corruption | Nobel Films",
       "title_en": "pending",
       "youtube": "https://youtu.be/NlVGN9331Cw",
       "page": "films/2026-12-18-bnp-corruption.html",
-      "category_bn": "অনুসন্ধান",
-      "category_en": "Investigation",
       "tags": [
         "বিএনপি",
         "দুর্নীতি"
       ],
-      "sources_count": 22,
-      "thumbnail": "https://i.ytimg.com/vi/NlVGN9331Cw/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/NlVGN9331Cw/hqdefault.jpg",
+      "id": "nf-2026-12-18-bnp-corruption",
+      "youtube_id": "NlVGN9331Cw",
+      "publish_date": "2026-12-18",
+      "duration": "pending",
+      "featured": true,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 22,
+        "detail_page": "films/2026-12-18-bnp-corruption.html#sources"
+      },
+      "related": [
+        "2026-12-17-adult-industry"
+      ],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-18-bnp-corruption.html",
+        "title_bn": "বিএনপির দুর্নীতি: হাওয়া ভবনের টাকা সিঙ্গাপুরে? | BNP Corruption | Nobel Films",
+        "title_en": "pending"
+      }
     },
     {
       "slug": "2026-12-19-jamaat",
-      "date": "2026-12-19",
       "title_bn": "জামায়াতের শুরুই দেশবিরোধিতা থেকে, আজও কি বদলেছে? | Nobel Films",
       "title_en": "pending",
       "youtube": "https://youtu.be/vAKfgKo0pC4",
       "page": "films/2026-12-19-jamaat.html",
-      "category_bn": "রাজনীতি ও ইতিহাস",
-      "category_en": "Politics & History",
       "tags": [
         "জামায়াত",
         "ইতিহাস"
       ],
-      "sources_count": 15,
-      "thumbnail": "https://i.ytimg.com/vi/vAKfgKo0pC4/hqdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/vAKfgKo0pC4/hqdefault.jpg",
+      "id": "nf-2026-12-19-jamaat",
+      "youtube_id": "vAKfgKo0pC4",
+      "publish_date": "2026-12-19",
+      "duration": "pending",
+      "featured": true,
+      "description_bn": "pending",
+      "description_en": "pending",
+      "category": {
+        "bn": "রাজনীতি ও ইতিহাস",
+        "en": "Politics & History"
+      },
+      "sources": {
+        "count": 15,
+        "detail_page": "films/2026-12-19-jamaat.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-19-jamaat.html",
+        "title_bn": "জামায়াতের শুরুই দেশবিরোধিতা থেকে, আজও কি বদলেছে? | Nobel Films",
+        "title_en": "pending"
+      }
     }
-  ]
+  ],
+  "version": "2.0"
 }
