@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /nobelfilm/admin/
 
 Sitemap: https://nobelfilm26-prog.github.io/nobelfilm/sitemap.xml
