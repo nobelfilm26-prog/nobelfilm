@@ -25,7 +25,7 @@
         "en": "Human Story"
       },
       "sources": {
-        "count": 15,
+        "count": 0,
         "detail_page": "films/2026-12-13-punch.html#sources"
       },
       "related": [
@@ -60,7 +60,7 @@
         "en": "Politics & Diplomacy"
       },
       "sources": {
-        "count": 15,
+        "count": 0,
         "detail_page": "films/2026-12-14-hasina-diplomacy.html#sources"
       },
       "related": [],
@@ -93,7 +93,7 @@
         "en": "Human Story"
       },
       "sources": {
-        "count": 15,
+        "count": 0,
         "detail_page": "films/2026-12-15-guo-gangtang.html#sources"
       },
       "related": [
@@ -129,7 +129,7 @@
         "en": "History"
       },
       "sources": {
-        "count": 15,
+        "count": 0,
         "detail_page": "films/2026-12-16-yahya.html#sources"
       },
       "related": [],
@@ -162,7 +162,7 @@
         "en": "Investigation"
       },
       "sources": {
-        "count": 15,
+        "count": 11,
         "detail_page": "films/2026-12-17-adult-industry.html#sources"
       },
       "related": [
@@ -197,7 +197,7 @@
         "en": "Investigation"
       },
       "sources": {
-        "count": 22,
+        "count": 7,
         "detail_page": "films/2026-12-18-bnp-corruption.html#sources"
       },
       "related": [
@@ -232,7 +232,7 @@
         "en": "Politics & History"
       },
       "sources": {
-        "count": 15,
+        "count": 6,
         "detail_page": "films/2026-12-19-jamaat.html#sources"
       },
       "related": [],
@@ -240,6 +240,176 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-19-jamaat.html",
         "title_bn": "জামায়াতের শুরুই দেশবিরোধিতা থেকে, আজও কি বদলেছে? | Nobel Films",
         "title_en": "pending"
+      }
+    },
+    {
+      "slug": "2026-12-20-hasina-return",
+      "title_bn": "শেখ হাসিনা ফিরছেন? ৩১ ডিসেম্বরের আগে কী ঘটতে যাচ্ছে",
+      "title_en": "Is Sheikh Hasina Returning? What May Happen Before 31 December",
+      "youtube": "https://youtu.be/ayXv78_RaGM",
+      "page": "films/2026-12-20-hasina-return.html",
+      "tags": [
+        "শেখ হাসিনা",
+        "ফেরা",
+        "রাজনীতি"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/ayXv78_RaGM/hqdefault.jpg",
+      "id": "nf-2026-12-20-hasina-return",
+      "youtube_id": "ayXv78_RaGM",
+      "publish_date": "2026-12-20",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "১৬ ডিসেম্বর বিজয় দিবসে ফেরার কথা থাকলেও তিনি আসেননি। ঘোষণা অনুযায়ী ৩১ ডিসেম্বরের মধ্যে, প্রয়োজনে স্থলপথে ফিরবেন — এই film-এ ফেরার পথের তিনটি দেয়াল নথি ধরে দেখা হয়েছে: বাতিল পাসপোর্ট, সরকারের অবস্থান আর মৃত্যুদণ্ডের রায়।",
+      "description_en": "She did not return on Victory Day, 16 December, as earlier indicated. By her announcement she will return by 31 December, by land if necessary. This film examines, through documents, the three walls on that path: the cancelled passport, the government's position and the death-sentence verdict.",
+      "category": {
+        "bn": "রাজনীতি ও ইতিহাস",
+        "en": "Politics & History"
+      },
+      "sources": {
+        "count": 11,
+        "detail_page": "films/2026-12-20-hasina-return.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-20-hasina-return.html",
+        "title_bn": "শেখ হাসিনা ফিরছেন? ৩১ ডিসেম্বরের আগে কী ঘটতে যাচ্ছে",
+        "title_en": "Is Sheikh Hasina Returning? What May Happen Before 31 December"
+      }
+    },
+    {
+      "slug": "2026-12-21-taramon-bibi",
+      "title_bn": "পাগলের ছদ্মবেশে শত্রুক্যাম্পে, স্টেনগান হাতে রণাঙ্গনে — তারামন বিবি",
+      "title_en": "Disguised as a Madwoman in the Enemy Camp, Sten Gun in Hand — Taramon Bibi",
+      "youtube": "https://youtu.be/QMZOgsvuUH0",
+      "page": "films/2026-12-21-taramon-bibi.html",
+      "tags": [
+        "তারামন বিবি",
+        "মুক্তিযুদ্ধ",
+        "বীর প্রতীক"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/QMZOgsvuUH0/hqdefault.jpg",
+      "id": "nf-2026-12-21-taramon-bibi",
+      "youtube_id": "QMZOgsvuUH0",
+      "publish_date": "2026-12-21",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "কুড়িগ্রামের চরের কিশোরী তারাবানু ১৯৭১-এ পাগলের ছদ্মবেশে পাকিস্তানি সেনা ক্যাম্পে ঢুকেছেন, সুপারিগাছে উঠে গানবোট দেখেছেন, স্টেনগান হাতে সম্মুখযুদ্ধ করেছেন। রাষ্ট্র তাঁকে বীর প্রতীক দিলেও দুই যুগ তিনি নিজেই তা জানতেন না।",
+      "description_en": "Tara Banu, a teenager from the chars of Kurigram, entered a Pakistani army camp in 1971 disguised as a madwoman, climbed a betel-nut tree to spot gunboats, and fought in direct combat with a Sten gun. The state awarded her the Bir Protik — yet for two decades she herself did not know.",
+      "category": {
+        "bn": "ইতিহাস",
+        "en": "History"
+      },
+      "sources": {
+        "count": 10,
+        "detail_page": "films/2026-12-21-taramon-bibi.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-21-taramon-bibi.html",
+        "title_bn": "পাগলের ছদ্মবেশে শত্রুক্যাম্পে, স্টেনগান হাতে রণাঙ্গনে — তারামন বিবি",
+        "title_en": "Disguised as a Madwoman in the Enemy Camp, Sten Gun in Hand — Taramon Bibi"
+      }
+    },
+    {
+      "slug": "2026-12-22-amit-muhuri-2",
+      "title_bn": "কারাগারের সেলে ইটের আঘাতে শেষ অমিত মুহুরি",
+      "title_en": "Amit Muhuri: Rise and Fall",
+      "youtube": "https://youtu.be/xk6ayS8m_H4",
+      "page": "films/2026-12-22-amit-muhuri-2.html",
+      "tags": [
+        "অমিত মুহুরি",
+        "চট্টগ্রাম",
+        "কারাগার"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/xk6ayS8m_H4/hqdefault.jpg",
+      "id": "nf-2026-12-22-amit-muhuri-2",
+      "youtube_id": "xk6ayS8m_H4",
+      "publish_date": "2026-12-22",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "রাউজান থেকে চট্টগ্রামের যুবলীগ বলয়, সিআরবি জোড়া খুন, নন্দনকাননের ফ্ল্যাট, বন্ধু ইমন হত্যা — তারপর কারাগারের সেলে ইটের আঘাতে মৃত্যু। উত্থান, কার্যক্রম ও পতনের পূর্ণ বিবরণ; তথ্যসূত্র film-এর শেষে।",
+      "description_en": "From Rauzan to Chattogram's Jubo League circle, the CRB double murder, the Nandankanan flat, the killing of his friend Emon — then death by a brick blow inside a prison cell. The full account of a rise and a fall; sources are given at the end of the film.",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 9,
+        "detail_page": "films/2026-12-22-amit-muhuri-2.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-22-amit-muhuri-2.html",
+        "title_bn": "কারাগারের সেলে ইটের আঘাতে শেষ অমিত মুহুরি",
+        "title_en": "Amit Muhuri: Rise and Fall"
+      }
+    },
+    {
+      "slug": "2026-12-23-professor-jiang",
+      "title_bn": "বিশ্ব কারা চালায়? Professor Jiang-এর গোপন ইতিহাস",
+      "title_en": "Who Rules the World? Professor Jiang's Secret History",
+      "youtube": "pending",
+      "page": "films/2026-12-23-professor-jiang.html",
+      "tags": [
+        "Professor Jiang",
+        "Predictive History",
+        "তত্ত্ব"
+      ],
+      "thumbnail": "pending",
+      "id": "nf-2026-12-23-professor-jiang",
+      "youtube_id": "pending",
+      "publish_date": "2026-12-23",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "Predictive History চ্যানেলের প্রফেসর জিয়াংয়ের “Secret History #4: How Evil Triumphs” বক্তৃতার বিতর্কিত তত্ত্বের উপস্থাপন — গাজা থেকে আজটেক খুলির মিনার, রোমের কারাগার থেকে স্পার্টা ও বানর দ্বীপের চিন্তা-পরীক্ষা। দাবি ও মতামত জিয়াংয়ের নিজের, Nobel Films-এর সিদ্ধান্ত নয়।",
+      "description_en": "A presentation of the controversial theory in Professor Jiang's Predictive History lecture “Secret History #4: How Evil Triumphs” — from Gaza to the Aztec skull tower, from Roman prisons to Sparta and the monkey-island thought experiment. The claims and opinions are Jiang's own, not Nobel Films' conclusions.",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 6,
+        "detail_page": "films/2026-12-23-professor-jiang.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-23-professor-jiang.html",
+        "title_bn": "বিশ্ব কারা চালায়? Professor Jiang-এর গোপন ইতিহাস",
+        "title_en": "Who Rules the World? Professor Jiang's Secret History"
+      }
+    },
+    {
+      "slug": "2026-12-24-shakib-noc",
+      "title_bn": "সাকিবের NOC বন্ধ: ক্রিকেট না রাজনীতি?",
+      "title_en": "Shakib Al Hasan's NOC Blocked",
+      "youtube": "pending",
+      "page": "films/2026-12-24-shakib-noc.html",
+      "tags": [
+        "সাকিব আল হাসান",
+        "ক্রিকেট",
+        "NOC"
+      ],
+      "thumbnail": "pending",
+      "id": "nf-2026-12-24-shakib-noc",
+      "youtube_id": "pending",
+      "publish_date": "2026-12-24",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "সরকার বিসিবিকে বলেছে সাকিব আল হাসানকে বিদেশি টি-টোয়েন্টি লিগের এনওসি না দিতে; লিখিত নির্দেশ এখনো আসেনি, বিসিবি তা চেয়েছে। কেনিয়ার বিতর্কিত লিগ, মামলা, দেশে ফেরা ও বোর্ডের স্বাধীনতা — দুই পক্ষের যুক্তিসহ প্রেক্ষাপট।",
+      "description_en": "The government has told the BCB not to give Shakib Al Hasan an NOC for foreign T20 leagues; the written instruction has not yet arrived, and the BCB has asked for it. The disputed Kenya league, the cases, the question of return and board independence — the context, with both sides' arguments.",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 5,
+        "detail_page": "films/2026-12-24-shakib-noc.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-24-shakib-noc.html",
+        "title_bn": "সাকিবের NOC বন্ধ: ক্রিকেট না রাজনীতি?",
+        "title_en": "Shakib Al Hasan's NOC Blocked"
       }
     }
   ],
