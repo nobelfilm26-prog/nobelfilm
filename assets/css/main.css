@@ -278,3 +278,5 @@ nav{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolli
 }
 .site-nav a.nav-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border-radius:50%}
 .site-nav{justify-content:flex-start}
+.site-nav{gap:6px;justify-content:space-between}
+.site-nav a.nav-icon{width:42px;height:42px}
