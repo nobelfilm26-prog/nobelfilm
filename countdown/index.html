@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Hind Siliguri',sans-serif;background:#000;color:#fff;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
-.wrap{display:flex;width:100vw;height:100dvh;container-type:size;background:#052216;box-shadow:0 0 60px rgba(0,0,0,.8)}
+body{font-family:'Hind Siliguri',sans-serif;background:radial-gradient(ellipse at 50% 40%,rgba(205,32,42,.35),transparent 65%),linear-gradient(180deg,#07301e,#0a4429);color:#fff;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
+.wrap{display:flex;width:min(100vw,177.78dvh);height:min(56.25vw,100dvh);aspect-ratio:16/9;container-type:size;background:#052216;box-shadow:0 0 60px rgba(0,0,0,.8)}
 /* left: development slideshow, no sound */
 .left{position:relative;flex:1.25;overflow:hidden;background:#000}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
@@ -23,7 +23,7 @@ body{font-family:'Hind Siliguri',sans-serif;background:#000;color:#fff;overflow:
 .caption p{font-size:1.5cqw;color:#ffe9a8;margin-top:4px}
 .progress{position:absolute;bottom:0;left:0;height:5px;background:#cd202a;z-index:4;width:0}
 /* right: countdown */
-.right{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+.right{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
  padding:2.5cqh 28px;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,rgba(205,32,42,.34),transparent 62%),
  linear-gradient(180deg,#07301e,#0a4429);border-left:4px solid #d4af37;position:relative}
 .right::after{content:"";position:absolute;inset:16px;border:2px solid rgba(212,175,55,.55);
@@ -35,7 +35,7 @@ h1{font-size:4.6cqw;font-weight:700;margin:1.8cqh 0 .5cqh;text-align:center;line
 .pill{position:relative;width:34cqw;height:9cqh;border-radius:32px;border:3px solid #d4af37;
  background:repeating-linear-gradient(45deg,#0a0a0a 0 18px,#8a6d1c 18px 32px);overflow:hidden}
 .pill .fill{position:absolute;inset:0;width:0;background:#cd202a;transition:width 1s linear}
-.pill .digits{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+.pill .digits{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-evenly;
  font-size:2.6cqw;letter-spacing:10px;color:#fff;font-weight:700;z-index:2}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:2.4cqh;width:92%}
 .box{background:rgba(0,0,0,.86);border:3px solid #d4af37;border-radius:22px;
