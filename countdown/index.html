@@ -43,6 +43,11 @@ h1{font-size:4.6cqw;font-weight:700;margin:1.8cqh 0 .5cqh;text-align:center;line
  font-variant-numeric:tabular-nums;transition:background .25s}
 .box.tick{background:rgba(140,18,28,.92)}
 @media(max-width:900px){.wrap{flex-direction:row}.caption{padding:24px 14px 12px}.caption p{display:none}.right{padding:1cqh 10px}.right::after{inset:6px}.photo{max-height:24cqh}.rule{width:24cqw}.date-row{gap:8px}.pill{height:9cqh}.grid{gap:6px}.box{border-width:2px;border-radius:12px}}
+
+body::before,body::after{content:"শেখ হাসিনা আসছেন";position:fixed;left:0;right:0;text-align:center;
+ font-size:9vw;font-weight:700;color:rgba(255,214,90,.13);pointer-events:none;letter-spacing:2px}
+body::before{top:6%}body::after{bottom:6%}
+@media(orientation:landscape){body::before,body::after{display:none}}
 </style>
 </head>
 <body>
