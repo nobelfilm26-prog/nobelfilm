@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শেখ হাসিনা আসছেন</title>
+<meta name="description" content="শেখ হাসিনা আসছেন — countdown">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Hind Siliguri',sans-serif;background:#052216;color:#fff;overflow:hidden;height:100vh}
+.wrap{display:flex;height:100vh}
+/* left: development slideshow, no sound */
+.left{position:relative;flex:1.25;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.slide.active{opacity:1}
+.slide img,.slide iframe{width:100%;height:100%;object-fit:cover;border:0;pointer-events:none}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+.caption{position:absolute;left:0;right:0;bottom:0;padding:70px 34px 30px;
+ background:linear-gradient(transparent,rgba(0,0,0,.88));z-index:3}
+.caption h2{font-size:clamp(24px,3.2vw,44px);font-weight:700;line-height:1.25}
+.caption p{font-size:clamp(15px,1.5vw,21px);color:#ffe9a8;margin-top:4px}
+.progress{position:absolute;bottom:0;left:0;height:5px;background:#cd202a;z-index:4;width:0}
+/* right: countdown */
+.right{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:28px;background:radial-gradient(ellipse at 50% 32%,rgba(205,32,42,.34),transparent 62%),
+ linear-gradient(180deg,#07301e,#0a4429);border-left:4px solid #d4af37;position:relative}
+.right::after{content:"";position:absolute;inset:16px;border:2px solid rgba(212,175,55,.55);
+ border-radius:26px;pointer-events:none}
+.photo{width:min(430px,82%);border-radius:20px;border:3px solid #d4af37;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+h1{font-size:clamp(38px,4.6vw,72px);font-weight:700;margin:22px 0 6px;text-align:center;line-height:1.2}
+.rule{width:280px;height:4px;background:#d4af37;border-radius:2px;margin:10px 0 20px}
+.date-row{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.6vw,40px);color:#ffd65a;font-weight:600}
+.pill{position:relative;width:min(430px,58vw);height:64px;border-radius:32px;border:3px solid #d4af37;
+ background:repeating-linear-gradient(45deg,#0a0a0a 0 18px,#8a6d1c 18px 32px);overflow:hidden}
+.pill .fill{position:absolute;inset:0;width:0;background:#cd202a;transition:width 1s linear}
+.pill .digits{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:clamp(24px,2.6vw,38px);letter-spacing:10px;color:#fff;font-weight:700;z-index:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;width:min(560px,92%)}
+.box{background:rgba(0,0,0,.86);border:3px solid #d4af37;border-radius:22px;
+ text-align:center;padding:14px 0 18px;font-size:clamp(52px,6vw,92px);font-weight:700;line-height:1;
+ font-variant-numeric:tabular-nums;transition:background .25s}
+.box.tick{background:rgba(140,18,28,.92)}
+@media(max-width:900px){.wrap{flex-direction:column}.left{flex:1}.right{flex:1.3;border-left:none;border-top:4px solid #d4af37}
+ .photo{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="left" id="slides">
+    <div class="caption"><h2 id="capTitle"></h2><p id="capSub"></p></div>
+    <div class="progress" id="bar"></div>
+  </section>
+  <section class="right">
+    <img class="photo" src="img/hasina.jpg" alt="শেখ হাসিনা">
+    <h1>শেখ হাসিনা আসছেন</h1>
+    <div class="rule"></div>
+    <div class="date-row"><span>তারিখ:</span>
+      <div class="pill"><div class="fill" id="fill"></div><div class="digits" id="digits"></div></div>
+    </div>
+    <div class="grid">
+      <div class="box" id="d">--</div><div class="box" id="h">--</div>
+      <div class="box" id="m">--</div><div class="box" id="s">--</div>
+    </div>
+  </section>
+</div>
+<script>
+const slides=[
+ ["q9my70pUooQ","পদ্মা সেতু","নিজস্ব অর্থায়নে নির্মিত বাংলাদেশের সবচেয়ে বড় সেতু"],
+ ["3RyovoTt4P8","ঢাকা মেট্রোরেল","রাজধানীর যানজট নিরসনে আধুনিক গণপরিবহন"],
+ ["AMbuLv-JXSs","বঙ্গবন্ধু টানেল","কর্ণফুলীর তলদেশে দক্ষিণ এশিয়ার প্রথম টানেল"],
+ ["k2aTHJuvwoM","রূপপুর পারমাণবিক বিদ্যুৎকেন্দ্র","বাংলাদেশের প্রথম পারমাণবিক বিদ্যুৎ প্রকল্প"],
+ ["TYBKjbv46tI","ঢাকা এলিভেটেড এক্সপ্রেসওয়ে","রাজধানীর যোগাযোগে নতুন গতি"],
+ ["rQEqKZ7CJlk","বঙ্গবন্ধু স্যাটেলাইট-১","মহাকাশে বাংলাদেশের প্রথম স্যাটেলাইট"],
+ ["4hkmnFunjY0","শাহজালাল বিমানবন্দর তৃতীয় টার্মিনাল","আন্তর্জাতিক মানের নতুন টার্মিনাল"],
+];
+const box=document.getElementById('slides');
+slides.forEach(([id])=>{const d=document.createElement('div');d.className='slide';
+ d.dataset.id=id;box.insertBefore(d,box.firstChild);});
+function loadVideo(el){if(el.querySelector('iframe'))return;
+ const f=document.createElement('iframe');
+ f.src=`https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&loop=1&playlist=${el.dataset.id}`;
+ f.allow='autoplay; encrypted-media';f.title='';el.appendChild(f);}
+const els=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){loadVideo(els[n]);els.forEach((e,k)=>e.classList.toggle('active',k===n));
+ document.getElementById('capTitle').textContent=slides[n][1];
+ document.getElementById('capSub').textContent=slides[n][2];
+ const bar=document.getElementById('bar');bar.style.transition='none';bar.style.width='0';
+ requestAnimationFrame(()=>{bar.style.transition='width 45s linear';bar.style.width='100%';});}
+show(0);setInterval(()=>{i=(i+1)%slides.length;show(i);},45000);
+
+const START=new Date('2026-12-21T20:15:00+06:00').getTime();
+const TARGET=new Date('2026-12-31T23:59:59+06:00').getTime();
+const DIGITS='31122026';
+const pad=n=>String(n).padStart(2,'0');
+function tick(){
+ const now=Date.now();let rem=Math.max(0,Math.floor((TARGET-now)/1000));
+ document.getElementById('d').textContent=pad(Math.floor(rem/86400));
+ document.getElementById('h').textContent=pad(Math.floor(rem%86400/3600));
+ document.getElementById('m').textContent=pad(Math.floor(rem%3600/60));
+ const s=document.getElementById('s');s.textContent=pad(rem%60);
+ s.classList.add('tick');setTimeout(()=>s.classList.remove('tick'),260);
+ const p=Math.min(1,Math.max(0,(now-START)/(TARGET-START)));
+ document.getElementById('fill').style.width=(p*100)+'%';
+ const revealed=Math.floor(p*DIGITS.length);
+ const shown=DIGITS.slice(0,revealed).padEnd(8,' ');
+ document.getElementById('digits').textContent=
+   shown.slice(0,2)+'   '+shown.slice(2,4)+'   '+shown.slice(4,8);
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
