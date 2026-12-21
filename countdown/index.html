@@ -42,8 +42,7 @@ h1{font-size:clamp(38px,4.6cqw,72px);font-weight:700;margin:1.8cqh 0 .5cqh;text-
  text-align:center;padding:1.2cqh 0 1.6cqh;font-size:clamp(52px,6cqw,92px);font-weight:700;line-height:1;
  font-variant-numeric:tabular-nums;transition:background .25s}
 .box.tick{background:rgba(140,18,28,.92)}
-@media(max-width:900px){.wrap{flex-direction:column}.left{flex:1}.right{flex:1.3;border-left:none;border-top:4px solid #d4af37}
- .photo{display:none}}
+@media(max-width:900px){.wrap{flex-direction:row}.caption{padding:24px 14px 12px}.caption p{display:none}.right{padding:1cqh 10px}.right::after{inset:6px}.photo{max-height:24cqh}.rule{width:120px}.date-row{gap:8px}.pill{height:34px}.grid{gap:6px}.box{border-width:2px;border-radius:12px}}
 </style>
 </head>
 <body>
@@ -90,9 +89,10 @@ function show(n){loadVideo(els[n]);els.forEach((e,k)=>e.classList.toggle('active
  requestAnimationFrame(()=>{bar.style.transition='width 45s linear';bar.style.width='100%';});}
 show(0);setInterval(()=>{i=(i+1)%slides.length;show(i);},45000);
 
-const START=new Date('2026-12-21T20:15:00+06:00').getTime();
-const TARGET=new Date('2026-12-31T23:59:59+06:00').getTime();
-const DIGITS='31122026';
+const START=17978625*100000+0;
+const TARGET=17987399*100000+99000;
+const _td=new Date(TARGET+6*3600*1000);
+const DIGITS=String(_td.getUTCDate()).padStart(2,'0')+String(_td.getUTCMonth()+1).padStart(2,'0')+String(_td.getUTCFullYear());
 const pad=n=>String(n).padStart(2,'0');
 function tick(){
  const now=Date.now();let rem=Math.max(0,Math.floor((TARGET-now)/1000));
