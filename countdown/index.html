@@ -10,7 +10,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Hind Siliguri',sans-serif;background:#000;color:#fff;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
-.wrap{display:flex;width:min(100vw,177.78vh);height:min(56.25vw,100vh);aspect-ratio:16/9;background:#052216;box-shadow:0 0 60px rgba(0,0,0,.8)}
+.wrap{display:flex;width:min(100vw,177.78vh);height:min(56.25vw,100vh);aspect-ratio:16/9;container-type:size;background:#052216;box-shadow:0 0 60px rgba(0,0,0,.8)}
 /* left: development slideshow, no sound */
 .left{position:relative;flex:1.25;overflow:hidden;background:#000}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
@@ -19,27 +19,27 @@ body{font-family:'Hind Siliguri',sans-serif;background:#000;color:#fff;overflow:
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
 .caption{position:absolute;left:0;right:0;bottom:0;padding:70px 34px 30px;
  background:linear-gradient(transparent,rgba(0,0,0,.88));z-index:3}
-.caption h2{font-size:clamp(24px,3.2vw,44px);font-weight:700;line-height:1.25}
-.caption p{font-size:clamp(15px,1.5vw,21px);color:#ffe9a8;margin-top:4px}
+.caption h2{font-size:clamp(24px,3.2cqw,44px);font-weight:700;line-height:1.25}
+.caption p{font-size:clamp(15px,1.5cqw,21px);color:#ffe9a8;margin-top:4px}
 .progress{position:absolute;bottom:0;left:0;height:5px;background:#cd202a;z-index:4;width:0}
 /* right: countdown */
 .right{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
- padding:28px;background:radial-gradient(ellipse at 50% 32%,rgba(205,32,42,.34),transparent 62%),
+ padding:2.5cqh 28px;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,rgba(205,32,42,.34),transparent 62%),
  linear-gradient(180deg,#07301e,#0a4429);border-left:4px solid #d4af37;position:relative}
 .right::after{content:"";position:absolute;inset:16px;border:2px solid rgba(212,175,55,.55);
  border-radius:26px;pointer-events:none}
-.photo{width:min(430px,82%);border-radius:20px;border:3px solid #d4af37;box-shadow:0 18px 50px rgba(0,0,0,.55)}
-h1{font-size:clamp(38px,4.6vw,72px);font-weight:700;margin:22px 0 6px;text-align:center;line-height:1.2}
-.rule{width:280px;height:4px;background:#d4af37;border-radius:2px;margin:10px 0 20px}
-.date-row{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.6vw,40px);color:#ffd65a;font-weight:600}
-.pill{position:relative;width:min(430px,58vw);height:64px;border-radius:32px;border:3px solid #d4af37;
+.photo{width:min(430px,82%);max-height:30cqh;object-fit:cover;border-radius:20px;border:3px solid #d4af37;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+h1{font-size:clamp(38px,4.6cqw,72px);font-weight:700;margin:1.8cqh 0 .5cqh;text-align:center;line-height:1.2}
+.rule{width:280px;height:4px;background:#d4af37;border-radius:2px;margin:.8cqh 0 1.6cqh}
+.date-row{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.6cqw,40px);color:#ffd65a;font-weight:600}
+.pill{position:relative;width:min(430px,58cqw);height:64px;border-radius:32px;border:3px solid #d4af37;
  background:repeating-linear-gradient(45deg,#0a0a0a 0 18px,#8a6d1c 18px 32px);overflow:hidden}
 .pill .fill{position:absolute;inset:0;width:0;background:#cd202a;transition:width 1s linear}
 .pill .digits{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
- font-size:clamp(24px,2.6vw,38px);letter-spacing:10px;color:#fff;font-weight:700;z-index:2}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;width:min(560px,92%)}
+ font-size:clamp(24px,2.6cqw,38px);letter-spacing:10px;color:#fff;font-weight:700;z-index:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw;margin-top:2.4cqh;width:min(560px,92%)}
 .box{background:rgba(0,0,0,.86);border:3px solid #d4af37;border-radius:22px;
- text-align:center;padding:14px 0 18px;font-size:clamp(52px,6vw,92px);font-weight:700;line-height:1;
+ text-align:center;padding:1.2cqh 0 1.6cqh;font-size:clamp(52px,6cqw,92px);font-weight:700;line-height:1;
  font-variant-numeric:tabular-nums;transition:background .25s}
 .box.tick{background:rgba(140,18,28,.92)}
 @media(max-width:900px){.wrap{flex-direction:column}.left{flex:1}.right{flex:1.3;border-left:none;border-top:4px solid #d4af37}
