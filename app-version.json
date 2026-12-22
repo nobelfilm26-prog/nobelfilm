@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.2.0",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "notesBn": "এখন থেকে নতুন version এলে app নিজেই জানিয়ে দেবে — update notification যোগ হয়েছে।",
-  "notesEn": "The app now notifies you when a new version is available — update notifications added."
+  "notesBn": "নতুন: অফলাইন ডকুমেন্টারি লাইব্রেরি, পছন্দের তালিকা আর Premiere reminder যোগ হয়েছে।",
+  "notesEn": "New: offline documentary library, Favourites and a Premiere reminder."
 }
