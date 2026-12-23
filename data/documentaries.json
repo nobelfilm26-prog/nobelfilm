@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -348,16 +348,16 @@
       "slug": "2026-12-23-professor-jiang",
       "title_bn": "বিশ্ব কারা চালায়? Professor Jiang-এর গোপন ইতিহাস",
       "title_en": "Who Rules the World? Professor Jiang's Secret History",
-      "youtube": "pending",
+      "youtube": "https://youtu.be/KbuUSy5h6O0",
       "page": "films/2026-12-23-professor-jiang.html",
       "tags": [
         "Professor Jiang",
         "Predictive History",
         "তত্ত্ব"
       ],
-      "thumbnail": "pending",
+      "thumbnail": "https://i.ytimg.com/vi/KbuUSy5h6O0/hqdefault.jpg",
       "id": "nf-2026-12-23-professor-jiang",
-      "youtube_id": "pending",
+      "youtube_id": "KbuUSy5h6O0",
       "publish_date": "2026-12-23",
       "duration": "pending",
       "featured": false,
