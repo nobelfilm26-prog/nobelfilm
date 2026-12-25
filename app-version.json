@@ -1,7 +1,9 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4.0",
+  "versionCode": 6,
+  "versionName": "1.5.0",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "notesBn": "নতুন: Nobel Films English ও একটি বাড়ি একটি খামার-এর তথ্য+link যোগ, Nobel Creation তথ্য সঠিক করা হয়েছে।",
-  "notesEn": "New: Nobel Films English and EkTi Bari EkTi Khamar farming Page info with links; Nobel Creation information corrected."
+  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.5.0/NobelFilms-1.5.0.apk",
+  "sha256": "af2d723586a4c9c37982e47b4e9d7d72a96b8297324af23cc903c8033a9fd8d8",
+  "notesBn": "নতুন: অ্যাপের ভেতর থেকেই update — “Update করুন” চাপলেই download ও install, browser লাগবে না।",
+  "notesEn": "New: update from inside the app — tap Update to download and install, no browser needed."
 }
