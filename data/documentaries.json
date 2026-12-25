@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-25",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -410,6 +410,40 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-24-shakib-noc.html",
         "title_bn": "সাকিবের NOC বন্ধ: ক্রিকেট না রাজনীতি?",
         "title_en": "Shakib Al Hasan's NOC Blocked"
+      }
+    },
+    {
+      "slug": "2026-12-25-atlantis",
+      "title_bn": "আটলান্টিসের হারানো শহর কোথায়?",
+      "title_en": "Where Is the Lost City of Atlantis?",
+      "youtube": "https://youtu.be/2mx4vrVx0lY",
+      "page": "films/2026-12-25-atlantis.html",
+      "tags": [
+        "আটলান্টিস",
+        "প্লেটো",
+        "প্রাচীন ইতিহাস"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/2mx4vrVx0lY/hqdefault.jpg",
+      "id": "nf-2026-12-25-atlantis",
+      "youtube_id": "2mx4vrVx0lY",
+      "publish_date": "2026-12-25",
+      "duration": "27:05",
+      "featured": false,
+      "description_bn": "আটলান্টিস — প্লেটোর বর্ণনায় এক রাতেই সমুদ্রের তলায় হারিয়ে যাওয়া কিংবদন্তি শহর। আটলান্টিস কি সত্যিই ছিল, নাকি এটি একটি দার্শনিক রূপক? আজকের বিজ্ঞান ও প্রত্নতত্ত্ব এই রহস্য নিয়ে কী বলছে?",
+      "description_en": "Atlantis — the legendary city said to have vanished beneath the sea in a single night. Did Atlantis truly exist, or was it a philosophical allegory? What do modern science and archaeology say about the mystery?",
+      "category": {
+        "bn": "ইতিহাস",
+        "en": "History"
+      },
+      "sources": {
+        "count": 2,
+        "detail_page": "films/2026-12-25-atlantis.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-25-atlantis.html",
+        "title_bn": "আটলান্টিসের হারানো শহর কোথায়?",
+        "title_en": "Where Is the Lost City of Atlantis?"
       }
     }
   ],
