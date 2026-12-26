@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -444,6 +444,40 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-25-atlantis.html",
         "title_bn": "আটলান্টিসের হারানো শহর কোথায়?",
         "title_en": "Where Is the Lost City of Atlantis?"
+      }
+    },
+    {
+      "slug": "2026-12-26-bangladesh-recovery",
+      "title_bn": "বাংলাদেশ কেন ঘুরে দাঁড়াতে পারছে না? জর্জিয়া থেকে তিউনিসিয়া",
+      "title_en": "Why Bangladesh Can't Recover — From Georgia to Tunisia",
+      "youtube": "https://youtu.be/blD5VFTgxQI",
+      "page": "films/2026-12-26-bangladesh-recovery.html",
+      "tags": [
+        "বাংলাদেশ",
+        "জর্জিয়া",
+        "তিউনিসিয়া"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/blD5VFTgxQI/hqdefault.jpg",
+      "id": "nf-2026-12-26-bangladesh-recovery",
+      "youtube_id": "blD5VFTgxQI",
+      "publish_date": "2026-12-26",
+      "duration": "20:06",
+      "featured": false,
+      "description_bn": "একটা সরকারের পতন ঘটতে কখনো কখনো লাগে মাত্র কয়েক সপ্তাহ। কিন্তু তার পরের সকালটা? জর্জিয়া (২০০৩), ইউক্রেন (২০০৪), কিরগিজস্তান (২০০৫), তিউনিসিয়া (২০১০) — শাসক বদলের পর কোথাও যুদ্ধ, কোথাও বারবার অভ্যুত্থান। তাহলে বাংলাদেশ কেন ঘুরে দাঁড়াতে পারছে না?",
+      "description_en": "A government can fall in a matter of weeks. But what about the morning after? Georgia (2003), Ukraine (2004), Kyrgyzstan (2005), Tunisia (2010) — after the rulers changed came war in some places, repeated upheaval in others. So why can't Bangladesh recover?",
+      "category": {
+        "bn": "রাজনীতি ও ইতিহাস",
+        "en": "Politics and History"
+      },
+      "sources": {
+        "count": 6,
+        "detail_page": "films/2026-12-26-bangladesh-recovery.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-26-bangladesh-recovery.html",
+        "title_bn": "বাংলাদেশ কেন ঘুরে দাঁড়াতে পারছে না? জর্জিয়া থেকে তিউনিসিয়া",
+        "title_en": "Why Bangladesh Can't Recover — From Georgia to Tunisia"
       }
     }
   ],
