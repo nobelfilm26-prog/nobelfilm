@@ -1,9 +1,9 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5.0",
+  "versionCode": 7,
+  "versionName": "1.6.0",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.5.0/NobelFilms-1.5.0.apk",
-  "sha256": "af2d723586a4c9c37982e47b4e9d7d72a96b8297324af23cc903c8033a9fd8d8",
-  "notesBn": "নতুন: অ্যাপের ভেতর থেকেই update — “Update করুন” চাপলেই download ও install, browser লাগবে না।",
-  "notesEn": "New: update from inside the app — tap Update to download and install, no browser needed."
+  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.6.0/NobelFilms-1.6.0.apk",
+  "sha256": "aee22202cb804ac3e0fbb320a2c8decf2858bdb77605baf4adbdad0c7dd3effd",
+  "notesBn": "পুরনো social link সরানো হয়েছে; Nobel Films English Premiere মঙ্গল/শুক্র Europe prime time রাত ৮টা CET (ঢাকা রাত ১টা)।",
+  "notesEn": "Old social link removed; Nobel Films English Premiere Tue/Fri 8:00 PM CET Europe prime time (1:00 AM Dhaka)."
 }
