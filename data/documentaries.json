@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -478,6 +478,42 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-26-bangladesh-recovery.html",
         "title_bn": "বাংলাদেশ কেন ঘুরে দাঁড়াতে পারছে না? জর্জিয়া থেকে তিউনিসিয়া",
         "title_en": "Why Bangladesh Can't Recover — From Georgia to Tunisia"
+      }
+    },
+    {
+      "slug": "2026-12-27-shirin-banu-mitil",
+      "title_bn": "ছেলের ছদ্মবেশে মুক্তিযুদ্ধে শিরীন বানু মিতিল",
+      "title_en": "Shirin Banu Mitil – Woman Freedom Fighter, 1971",
+      "youtube": "https://youtu.be/0QblEW2q4O0",
+      "page": "films/2026-12-27-shirin-banu-mitil.html",
+      "tags": [
+        "শিরীন বানু মিতিল",
+        "মুক্তিযুদ্ধ",
+        "পাবনা"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/0QblEW2q4O0/hqdefault.jpg",
+      "id": "nf-2026-12-27-shirin-banu-mitil",
+      "youtube_id": "0QblEW2q4O0",
+      "publish_date": "2026-12-27",
+      "duration": "21:31",
+      "featured": false,
+      "description_bn": "পাবনার কলেজছাত্রী শিরীন বানু ১৯৭১ সালে ছেলের ছদ্মবেশে মুক্তিযুদ্ধে যোগ দিয়েছিলেন। ২৮ মার্চ পাবনা টেলিফোন এক্সচেঞ্জের লড়াইয়ে তিনি ছিলেন প্রতিরোধকারী দলের একমাত্র নারী। নগরবাড়ী ঘাট, কলকাতার গোবরা শিবির আর ৯ নম্বর সেক্টর পেরিয়ে তাঁর সংগ্রাম চলেছে স্বাধীনতার পরও — নারী অধিকার ও তৃণমূল নারী জনপ্রতিনিধিদের সংগঠনে। এই প্রামাণ্যচিত্রে তাঁর সম্পূর্ণ জীবনকাহিনি।",
+      "description_en": "Shirin Banu, a college student from Pabna, joined the 1971 Liberation War disguised as a boy. She was the only woman in the resistance force at the Pabna Telephone Exchange battle on 28 March 1971. From Nagarbari Ghat to Kolkata's Gobra camp and Sector 9, her struggle continued after independence through women's rights work. This documentary tells her complete life story.",
+      "category": {
+        "bn": "মুক্তিযুদ্ধ ও ইতিহাস",
+        "en": "Liberation War and History"
+      },
+      "sources": {
+        "count": 7,
+        "detail_page": "films/2026-12-27-shirin-banu-mitil.html#sources"
+      },
+      "related": [
+        "2026-12-21-taramon-bibi"
+      ],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-27-shirin-banu-mitil.html",
+        "title_bn": "ছেলের ছদ্মবেশে মুক্তিযুদ্ধে শিরীন বানু মিতিল",
+        "title_en": "Shirin Banu Mitil – Woman Freedom Fighter, 1971"
       }
     }
   ],
