@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-29",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -514,6 +514,74 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-27-shirin-banu-mitil.html",
         "title_bn": "ছেলের ছদ্মবেশে মুক্তিযুদ্ধে শিরীন বানু মিতিল",
         "title_en": "Shirin Banu Mitil – Woman Freedom Fighter, 1971"
+      }
+    },
+    {
+      "slug": "2026-12-28-yellow-trunk",
+      "title_bn": "বাসের লাগেজে তালাবদ্ধ হলুদ ট্রাঙ্ক, যাত্রী উঠলেন না কেন?",
+      "title_en": "The Locked Yellow Trunk",
+      "youtube": "https://youtu.be/t8mqh6n1nc0",
+      "page": "films/2026-12-28-yellow-trunk.html",
+      "tags": [
+        "হলুদ ট্রাঙ্ক",
+        "সত্য ঘটনা",
+        "রহস্য"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/t8mqh6n1nc0/hqdefault.jpg",
+      "id": "nf-2026-12-28-yellow-trunk",
+      "youtube_id": "t8mqh6n1nc0",
+      "publish_date": "2026-12-28",
+      "duration": "19:28",
+      "featured": false,
+      "description_bn": "একটি বাস ঢাকায় পৌঁছাল। সব যাত্রী নেমে গেলেন। কিন্তু বাসের নিচের লাগেজ বক্সে পড়ে রইল একটি তালাবদ্ধ হলুদ ট্রাঙ্ক — যার মালিক নেই, দাবিদার নেই। টিকিট কেনা হয়েছিল, ট্রাঙ্ক বাসে তোলা হয়েছিল, অথচ যাত্রীর মাঝপথ থেকে বাসে ওঠার কথা থাকলেও তিনি ওঠেননি। তাহলে ট্রাঙ্কটি কে তুলে দিল? ভেতরে কী ছিল? আর ছয় বছর ধরে এই রহস্যের উত্তর কেন মিলছিল না?",
+      "description_en": "A bus arrived in Dhaka. Every passenger got off. But inside the luggage compartment below, one locked yellow trunk was left behind — with no owner and no one to claim it. A ticket had been bought, the trunk had been loaded, yet the passenger who was supposed to board midway never got on. So who loaded the trunk? What was inside it? And why did this mystery remain unsolved for six years?",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 2,
+        "detail_page": "films/2026-12-28-yellow-trunk.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-28-yellow-trunk.html",
+        "title_bn": "বাসের লাগেজে তালাবদ্ধ হলুদ ট্রাঙ্ক, যাত্রী উঠলেন না কেন?",
+        "title_en": "The Locked Yellow Trunk"
+      }
+    },
+    {
+      "slug": "2026-12-29-waz-mahfil",
+      "title_bn": "ওয়াজ মাহফিল: শব্দের সীমা কোথায়?",
+      "title_en": "Waz Mahfil and the Law of Sound in Bangladesh",
+      "youtube": "https://youtu.be/SqnfZXQQABk",
+      "page": "films/2026-12-29-waz-mahfil.html",
+      "tags": [
+        "ওয়াজ মাহফিল",
+        "শব্দদূষণ",
+        "আইন"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/SqnfZXQQABk/hqdefault.jpg",
+      "id": "nf-2026-12-29-waz-mahfil",
+      "youtube_id": "SqnfZXQQABk",
+      "publish_date": "2026-12-29",
+      "duration": "35:26",
+      "featured": false,
+      "description_bn": "শীত এলেই গ্রামে গ্রামে, শহরের মোড়ে মোড়ে শুরু হয় ওয়াজ মাহফিল। যাঁরা শুনতে আসেন, তাঁদের জন্য এটি ধর্মীয় আলোচনার আসর। কিন্তু গভীর রাত পর্যন্ত লাউডস্পিকারের শব্দ যখন পাশের বাড়ির ঘুম, পরীক্ষার্থীর পড়াশোনা আর অসুস্থ মানুষের বিশ্রাম কেড়ে নেয়, তখন প্রশ্ন ওঠে — এই আয়োজনের সীমা কোথায়?",
+      "description_en": "Every winter, waz mahfils fill villages and city corners across Bangladesh. For those who attend, it is a gathering for religious discussion. But when loudspeaker sound runs deep into the night and takes away a neighbour's sleep, a student's study time and a patient's rest, a question arises — where is the limit?",
+      "category": {
+        "bn": "অনুসন্ধান",
+        "en": "Investigation"
+      },
+      "sources": {
+        "count": 10,
+        "detail_page": "films/2026-12-29-waz-mahfil.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-29-waz-mahfil.html",
+        "title_bn": "ওয়াজ মাহফিল: শব্দের সীমা কোথায়?",
+        "title_en": "Waz Mahfil and the Law of Sound in Bangladesh"
       }
     }
   ],
