@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -582,6 +582,40 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-29-waz-mahfil.html",
         "title_bn": "ওয়াজ মাহফিল: শব্দের সীমা কোথায়?",
         "title_en": "Waz Mahfil and the Law of Sound in Bangladesh"
+      }
+    },
+    {
+      "slug": "2026-12-30-sheikh-hasina",
+      "title_bn": "শেখ হাসিনা: এক জীবন, এক বাংলাদেশ",
+      "title_en": "Sheikh Hasina: One Life, One Bangladesh",
+      "youtube": "https://youtu.be/7gShkTJJCI0",
+      "page": "films/2026-12-30-sheikh-hasina.html",
+      "tags": [
+        "শেখ হাসিনা",
+        "পদ্মা সেতু",
+        "ডিজিটাল বাংলাদেশ"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/7gShkTJJCI0/hqdefault.jpg",
+      "id": "nf-2026-12-30-sheikh-hasina",
+      "youtube_id": "7gShkTJJCI0",
+      "publish_date": "2026-12-30",
+      "duration": "13:48",
+      "featured": false,
+      "description_bn": "টুঙ্গিপাড়া থেকে রাষ্ট্র পরিচালনার শীর্ষে — শেখ হাসিনার জীবন, সংগ্রাম ও উন্নয়নের গল্প। পদ্মা সেতু, মেট্রোরেল, ডিজিটাল বাংলাদেশ ও মানবতার নেত্রীর সম্পূর্ণ ইতিবাচক প্রামাণ্যচিত্র।",
+      "description_en": "From Tungipara to the top of state leadership — the life, struggle and development story of Sheikh Hasina. A fully positive documentary on the Padma Bridge, metro rail, Digital Bangladesh and a leader of humanity.",
+      "category": {
+        "bn": "ইতিহাস",
+        "en": "History"
+      },
+      "sources": {
+        "count": 6,
+        "detail_page": "films/2026-12-30-sheikh-hasina.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-30-sheikh-hasina.html",
+        "title_bn": "শেখ হাসিনা: এক জীবন, এক বাংলাদেশ",
+        "title_en": "Sheikh Hasina: One Life, One Bangladesh"
       }
     }
   ],
