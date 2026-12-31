@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -616,6 +616,40 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-30-sheikh-hasina.html",
         "title_bn": "শেখ হাসিনা: এক জীবন, এক বাংলাদেশ",
         "title_en": "Sheikh Hasina: One Life, One Bangladesh"
+      }
+    },
+    {
+      "slug": "2026-12-31-thirty-first",
+      "title_bn": "থার্টি ফার্স্ট: ঢাকার রাতের গল্প",
+      "title_en": "Thirty First Night in Dhaka",
+      "youtube": "https://youtu.be/cfyeXvuVWJ4",
+      "page": "films/2026-12-31-thirty-first.html",
+      "tags": [
+        "থার্টি ফার্স্ট",
+        "নববর্ষ",
+        "সিনেমা"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/cfyeXvuVWJ4/hqdefault.jpg",
+      "id": "nf-2026-12-31-thirty-first",
+      "youtube_id": "cfyeXvuVWJ4",
+      "publish_date": "2026-12-31",
+      "duration": "14:35",
+      "featured": false,
+      "description_bn": "রাত বারোটা বাজতে দশ সেকেন্ড বাকি — ঢাকার ছাদে ফানুস, টাইমস স্কয়ারে আলোর বল, স্পেনে বারোটি আঙুর। থার্টি ফার্স্ট নাইটের চার হাজার বছরের ইতিহাস, ৩১ ডিসেম্বরের যুগবদলানো ঘটনা, আর সিনেমা কেন বারবার এই এক রাতেই ফিরে আসে।",
+      "description_en": "Ten seconds to midnight — lanterns over Dhaka rooftops, the Times Square ball, twelve grapes in Spain. Four thousand years of Thirty First night, the world-changing events of 31 December, and why cinema keeps returning to this one night.",
+      "category": {
+        "bn": "ইতিহাস",
+        "en": "History"
+      },
+      "sources": {
+        "count": 5,
+        "detail_page": "films/2026-12-31-thirty-first.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-31-thirty-first.html",
+        "title_bn": "থার্টি ফার্স্ট: ঢাকার রাতের গল্প",
+        "title_en": "Thirty First Night in Dhaka"
       }
     }
   ],
