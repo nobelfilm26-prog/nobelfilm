@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -650,6 +650,40 @@
         "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2026-12-31-thirty-first.html",
         "title_bn": "থার্টি ফার্স্ট: ঢাকার রাতের গল্প",
         "title_en": "Thirty First Night in Dhaka"
+      }
+    },
+    {
+      "slug": "2027-01-01-2001-election",
+      "title_bn": "২০০১: নির্বাচনের পর সংখ্যালঘুদের উপর কী ঘটেছিল?",
+      "title_en": "After 2001 Election in Bangladesh",
+      "youtube": "https://youtu.be/Tyz2UNDmH-4",
+      "page": "films/2027-01-01-2001-election.html",
+      "tags": [
+        "২০০১",
+        "সংখ্যালঘু",
+        "নির্বাচন-পরবর্তী সহিংসতা"
+      ],
+      "thumbnail": "https://i.ytimg.com/vi/Tyz2UNDmH-4/hqdefault.jpg",
+      "id": "nf-2027-01-01-2001-election",
+      "youtube_id": "Tyz2UNDmH-4",
+      "publish_date": "2027-01-01",
+      "duration": "56:39",
+      "featured": false,
+      "description_bn": "২০০১ সালের নির্বাচনের পর সংখ্যালঘুদের ওপর হামলার অভিযোগ, রাষ্ট্রের ভূমিকা ও বিচারের দীর্ঘ পথ — আদালতের রায়, তদন্ত কমিশনের সিদ্ধান্ত, মানবাধিকার প্রতিবেদন ও সমসাময়িক সংবাদ আলাদা স্তরে রেখে অনুসন্ধান।",
+      "description_en": "Allegations of attacks on minorities after the 2001 election, the role of the state and the long road to justice — examined with court verdicts, inquiry commission findings, human rights reports and contemporary news kept in separate layers.",
+      "category": {
+        "bn": "ইতিহাস",
+        "en": "History"
+      },
+      "sources": {
+        "count": 6,
+        "detail_page": "films/2027-01-01-2001-election.html#sources"
+      },
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2027-01-01-2001-election.html",
+        "title_bn": "২০০১: নির্বাচনের পর সংখ্যালঘুদের উপর কী ঘটেছিল?",
+        "title_en": "After 2001 Election in Bangladesh"
       }
     }
   ],
