@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "note": "Single source of truth; unknown=pending, no invented facts",
   "documentaries": [
     {
@@ -685,6 +685,150 @@
         "title_bn": "২০০১: নির্বাচনের পর সংখ্যালঘুদের উপর কী ঘটেছিল?",
         "title_en": "After 2001 Election in Bangladesh"
       }
+    },
+    {
+      "slug": "2027-01-02-barisal-guns",
+      "title_bn": "কামান নেই, তবু কামানের শব্দ — বরিশাল গানস রহস্য",
+      "title_en": "Barisal Guns: Mystery of the Delta",
+      "youtube": "https://youtu.be/YZlLf5E1qO4",
+      "page": "pending",
+      "tags": [],
+      "thumbnail": "https://i.ytimg.com/vi/YZlLf5E1qO4/hqdefault.jpg",
+      "id": "nf-2027-01-02-barisal-guns",
+      "youtube_id": "YZlLf5E1qO4",
+      "publish_date": "2027-01-02",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "অজানাকে জানা সিরিজের প্রথম ডকুমেন্টারি। আজ সন্ধ্যা ৭টায় Premiere।",
+      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "category": {
+        "bn": "আসন্ন Premiere",
+        "en": "Upcoming Premiere"
+      },
+      "sources": {
+        "count": 0
+      },
+      "related": []
+    },
+    {
+      "slug": "2027-01-03-bank-cyber",
+      "title_bn": "৫৪ কোটি টাকা উধাও: ব্যাংকে কী ঘটেছিল?",
+      "title_en": "Bank Cyber Attack",
+      "youtube": "pending",
+      "page": "pending",
+      "tags": [],
+      "thumbnail": "pending",
+      "id": "nf-2027-01-03-bank-cyber",
+      "youtube_id": "pending",
+      "publish_date": "2027-01-03",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "আসন্ন Premiere — ৩ জানুয়ারি সন্ধ্যা ৭টা (ঢাকা সময়)।",
+      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "category": {
+        "bn": "আসন্ন Premiere",
+        "en": "Upcoming Premiere"
+      },
+      "sources": {
+        "count": 0
+      },
+      "related": []
+    },
+    {
+      "slug": "2027-01-04-wari-bateshwar",
+      "title_bn": "উয়ারী-বটেশ্বর",
+      "title_en": "Wari-Bateshwar",
+      "youtube": "pending",
+      "page": "pending",
+      "tags": [],
+      "thumbnail": "pending",
+      "id": "nf-2027-01-04-wari-bateshwar",
+      "youtube_id": "pending",
+      "publish_date": "2027-01-04",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "আসন্ন Premiere — ৪ জানুয়ারি সন্ধ্যা ৭টা (ঢাকা সময়)।",
+      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "category": {
+        "bn": "আসন্ন Premiere",
+        "en": "Upcoming Premiere"
+      },
+      "sources": {
+        "count": 0
+      },
+      "related": []
+    },
+    {
+      "slug": "2027-01-05-operation-jackpot",
+      "title_bn": "অপারেশন জ্যাকপট",
+      "title_en": "Operation Jackpot",
+      "youtube": "pending",
+      "page": "pending",
+      "tags": [],
+      "thumbnail": "pending",
+      "id": "nf-2027-01-05-operation-jackpot",
+      "youtube_id": "pending",
+      "publish_date": "2027-01-05",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "আসন্ন Premiere — ৫ জানুয়ারি সন্ধ্যা ৭টা (ঢাকা সময়)।",
+      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "category": {
+        "bn": "আসন্ন Premiere",
+        "en": "Upcoming Premiere"
+      },
+      "sources": {
+        "count": 0
+      },
+      "related": []
+    },
+    {
+      "slug": "2027-01-06-mrbeast",
+      "title_bn": "মিস্টারবিস্ট",
+      "title_en": "MrBeast",
+      "youtube": "pending",
+      "page": "pending",
+      "tags": [],
+      "thumbnail": "pending",
+      "id": "nf-2027-01-06-mrbeast",
+      "youtube_id": "pending",
+      "publish_date": "2027-01-06",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "আসন্ন Premiere — ৬ জানুয়ারি সন্ধ্যা ৭টা (ঢাকা সময়)।",
+      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "category": {
+        "bn": "আসন্ন Premiere",
+        "en": "Upcoming Premiere"
+      },
+      "sources": {
+        "count": 0
+      },
+      "related": []
+    },
+    {
+      "slug": "2027-01-07-charlie-chaplin",
+      "title_bn": "চার্লি চ্যাপলিন",
+      "title_en": "Charlie Chaplin",
+      "youtube": "pending",
+      "page": "pending",
+      "tags": [],
+      "thumbnail": "pending",
+      "id": "nf-2027-01-07-charlie-chaplin",
+      "youtube_id": "pending",
+      "publish_date": "2027-01-07",
+      "duration": "pending",
+      "featured": false,
+      "description_bn": "আসন্ন Premiere — ৭ জানুয়ারি সন্ধ্যা ৭টা (ঢাকা সময়)।",
+      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "category": {
+        "bn": "আসন্ন Premiere",
+        "en": "Upcoming Premiere"
+      },
+      "sources": {
+        "count": 0
+      },
+      "related": []
     }
   ],
   "version": "2.0"
