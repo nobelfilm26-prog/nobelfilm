@@ -691,24 +691,34 @@
       "title_bn": "কামান নেই, তবু কামানের শব্দ — বরিশাল গানস রহস্য",
       "title_en": "Barisal Guns: Mystery of the Delta",
       "youtube": "https://youtu.be/YZlLf5E1qO4",
-      "page": "pending",
-      "tags": [],
+      "page": "films/2027-01-02-barisal-guns.html",
+      "tags": [
+        "বরিশাল গানস",
+        "অজানাকে জানা",
+        "গাঙ্গেয় ব-দ্বীপ"
+      ],
       "thumbnail": "https://i.ytimg.com/vi/YZlLf5E1qO4/hqdefault.jpg",
       "id": "nf-2027-01-02-barisal-guns",
       "youtube_id": "YZlLf5E1qO4",
       "publish_date": "2027-01-02",
-      "duration": "pending",
+      "duration": "16:42",
       "featured": false,
-      "description_bn": "অজানাকে জানা সিরিজের প্রথম ডকুমেন্টারি। আজ সন্ধ্যা ৭টায় Premiere।",
-      "description_en": "Upcoming Premiere at 7:00 PM Asia/Dhaka.",
+      "description_bn": "বর্ষার রাতে দক্ষিণ দিক থেকে ভেসে আসত কামানের মতো শব্দ — এক, দুই, তিন। কিন্তু কামান ছিল না। ঊনবিংশ শতাব্দীতে বরিশালসহ গাঙ্গেয় ব-দ্বীপে শোনা এই রহস্যময় শব্দ নিয়ে নেচার পত্রিকায় বিতর্ক হয়েছে, ব্রিটানিকা লিখেছে কারণ ব্যাখ্যা করা যায়নি। নথি ধরে ধরে কোনটা প্রমাণিত তথ্য, কোনটা দাবি, কোনটা অনুমান — আলাদা করে দেখা হয়েছে।",
+      "description_en": "On monsoon nights a cannon-like sound rolled in from the south — one, two, three. But there was no cannon. In the nineteenth century this mystery sound of Barisal and the Ganges delta was debated in Nature, and Britannica called it unexplained. The documents are followed to separate proven fact, claim and speculation.",
       "category": {
-        "bn": "আসন্ন Premiere",
-        "en": "Upcoming Premiere"
+        "bn": "ইতিহাস",
+        "en": "History"
       },
       "sources": {
-        "count": 0
+        "count": 7,
+        "detail_page": "films/2027-01-02-barisal-guns.html#sources"
       },
-      "related": []
+      "related": [],
+      "seo": {
+        "canonical": "https://nobelfilm26-prog.github.io/nobelfilm/films/2027-01-02-barisal-guns.html",
+        "title_bn": "কামান নেই, তবু কামানের শব্দ — বরিশাল গানস রহস্য",
+        "title_en": "Barisal Guns: Mystery of the Delta"
+      }
     },
     {
       "slug": "2027-01-03-bank-cyber",
