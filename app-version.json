@@ -1,10 +1,10 @@
 {
-  "versionCode": 10,
-  "versionName": "1.8.1",
+  "versionCode": 12,
+  "versionName": "1.8.3",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.8.1/NobelFilms-1.8.1.apk",
-  "sha256": "d88c9588dc6e509bc1a9cb159ff0743b0cb294bc016d64dc40f05b0cb01cf880",
-  "notesBn": "Muse দিয়ে Long Video তৈরির সম্পূর্ণ Blueprint button যোগ হয়েছে। Apple design interface অপরিবর্তিত।",
-  "notesEn": "Added the complete Blueprint button for making long videos with Muse. Apple design interface unchanged.",
-  "fileSizeBytes": 1353875
+  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.8.3/NobelFilms-1.8.3.apk",
+  "sha256": "75d542bc13b66b4a0f7deb2220a15ee8cc4c85893552b09c0ddcb28d756ff15e",
+  "notesBn": "Blueprint-এ YouTube Audio Library থেকে sound/BGM ব্যবহারের নিয়ম ও unlock-পরবর্তী ধাপে ধাপে নির্দেশ যোগ হয়েছে।",
+  "notesEn": "Blueprint now includes YouTube Audio Library sound/BGM rules and step-by-step instructions after unlock.",
+  "fileSizeBytes": 1357971
 }
