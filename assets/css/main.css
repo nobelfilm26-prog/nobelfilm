@@ -280,3 +280,22 @@ nav{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolli
 .site-nav{justify-content:flex-start}
 .site-nav{gap:6px;justify-content:space-between}
 .site-nav a.nav-icon{width:42px;height:42px}
+
+/* Apple Cupertino / Liquid Glass layer (Nobel, 2 Jan 2027) */
+:root{--glass:rgba(255,255,255,.08);--glass-line:rgba(255,255,255,.16);--spring:cubic-bezier(.22,1.36,.36,1)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1100px 600px at 15% -10%,#27356b 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#4a1a20 0,transparent 55%),#0b0e14;background-attachment:fixed;font-family:-apple-system,'SF Pro Text','Hind Siliguri',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:rgba(11,14,20,.55)!important;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid var(--glass-line)!important}
+.card,.panel,.links a{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04))!important;border:1px solid var(--glass-line)!important;border-radius:24px!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);box-shadow:0 18px 44px rgba(0,0,0,.32);transition:transform .55s var(--spring),box-shadow .55s var(--spring)}
+.card:hover,.links a:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 26px 56px rgba(0,0,0,.42)}
+.cta,button.send,.site-nav a,#lang{transition:transform .45s var(--spring),background .3s ease}
+.cta:hover,button.send:hover{transform:scale(1.04)}.cta:active,button.send:active,.site-nav a:active{transform:scale(.96)}
+h1{letter-spacing:-.02em;font-weight:800}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+#themeBtn{background:var(--glass);color:inherit;border:1px solid var(--glass-line);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;backdrop-filter:blur(14px)}
+body.light{background:radial-gradient(1100px 600px at 15% -10%,#dbe6ff 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#ffe3e3 0,transparent 55%),#f5f5f7;color:#1d1d1f}
+body.light p,body.light li{color:#3a3a3c}body.light h1{color:#1d1d1f}
+body.light .card,body.light .panel,body.light .links a{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.45))!important;border-color:rgba(0,0,0,.08)!important;color:#1d1d1f}
+body.light header{background:rgba(245,245,247,.6)!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
