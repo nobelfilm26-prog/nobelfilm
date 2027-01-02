@@ -1,9 +1,9 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6.0",
+  "versionCode": 8,
+  "versionName": "1.7.0",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.6.0/NobelFilms-1.6.0.apk",
-  "sha256": "aee22202cb804ac3e0fbb320a2c8decf2858bdb77605baf4adbdad0c7dd3effd",
-  "notesBn": "পুরনো social link সরানো হয়েছে; Nobel Films English Premiere মঙ্গল/শুক্র Europe prime time রাত ৮টা CET (ঢাকা রাত ১টা)।",
-  "notesEn": "Old social link removed; Nobel Films English Premiere Tue/Fri 8:00 PM CET Europe prime time (1:00 AM Dhaka)."
+  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.7.0/NobelFilms-1.7.0.apk",
+  "sha256": "b11551d58c2e5ab9a4d3c1c8530551fb2e58a083725b4242197eceddf6e54592",
+  "notesBn": "Apple design নীতি অনুযায়ী interface হালনাগাদ — মসৃণ স্পর্শ প্রতিক্রিয়া, সুন্দর পৃষ্ঠা-পরিবর্তন, বড় বোতাম। Nobel Films logo ও identity অপরিবর্তিত।",
+  "notesEn": "Interface refreshed following Apple design principles — smooth touch feedback, refined transitions, larger buttons. Nobel Films logo and identity unchanged."
 }
