@@ -1,9 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7.0",
+  "versionCode": 10,
+  "versionName": "1.8.1",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.7.0/NobelFilms-1.7.0.apk",
-  "sha256": "b11551d58c2e5ab9a4d3c1c8530551fb2e58a083725b4242197eceddf6e54592",
-  "notesBn": "Apple design নীতি অনুযায়ী interface হালনাগাদ — মসৃণ স্পর্শ প্রতিক্রিয়া, সুন্দর পৃষ্ঠা-পরিবর্তন, বড় বোতাম। Nobel Films logo ও identity অপরিবর্তিত।",
-  "notesEn": "Interface refreshed following Apple design principles — smooth touch feedback, refined transitions, larger buttons. Nobel Films logo and identity unchanged."
+  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v1.8.1/NobelFilms-1.8.1.apk",
+  "sha256": "d88c9588dc6e509bc1a9cb159ff0743b0cb294bc016d64dc40f05b0cb01cf880",
+  "notesBn": "Muse দিয়ে Long Video তৈরির সম্পূর্ণ Blueprint button যোগ হয়েছে। Apple design interface অপরিবর্তিত।",
+  "notesEn": "Added the complete Blueprint button for making long videos with Muse. Apple design interface unchanged.",
+  "fileSizeBytes": 1353875
 }
