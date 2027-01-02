@@ -1,10 +1,10 @@
 {
-  "versionCode": 16,
-  "versionName": "2.0.1",
+  "versionCode": 17,
+  "versionName": "2.0.2",
   "downloadUrl": "https://nobelfilm26-prog.github.io/nobelfilm/app.html",
-  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v2.0.1/NobelFilms-2.0.1.apk",
-  "sha256": "1a8623a9e9c4323c96db1ddb7f68561cd2ef40289f04ae2b82ef722f0866a79f",
-  "notesBn": "Apple Cupertino Liquid Glass design, নতুন Nobel Films লোগো, Blueprint অপরিবর্তিত।",
-  "notesEn": "Apple Cupertino Liquid Glass design, new Nobel Films logo, Blueprint unchanged.",
+  "apkUrl": "https://github.com/nobelfilm26-prog/nobelfilm/releases/download/v2.0.2/NobelFilms-2.0.2.apk",
+  "sha256": "9415a3601d96927c19027e710079f871e3a93fd7083974da143a37d94f54ae6e",
+  "notesBn": "Premiere তালিকা internet পেলেই নিজে থেকে update হবে; app update লাগবে না।",
+  "notesEn": "Premiere list auto-updates online; no app update needed.",
   "fileSizeBytes": 1214611
 }
