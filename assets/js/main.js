@@ -22,3 +22,14 @@ youtube:'<rect x="3" y="6" width="18" height="12.5" rx="3.5"/><path d="M10.2 9.6
 function key(h){if(h.indexOf('youtube.com')>-1)return'youtube';if(h.indexOf('#premiere')>-1)return'premiere';if(h.indexOf('#documentaries')>-1)return'docs';if(h.indexOf('portfolio')>-1)return'portfolio';if(h.indexOf('about')>-1)return'about';if(h.indexOf('contact')>-1)return'contact';return'home';}
 function run(){document.querySelectorAll('.site-nav a').forEach(function(a){var bn=a.querySelector('.bn'),label=bn?bn.textContent.trim():a.textContent.trim();a.setAttribute('aria-label',label);a.title=label;a.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[key(a.getAttribute('href')||'')]+'</svg>';a.classList.add('nav-icon');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+// Apple-style motion: scroll reveal + theme toggle (2 Jan 2027)
+(function(){try{
+var els=document.querySelectorAll('.card,.panel,.links a,h2');els.forEach(function(e){e.classList.add('reveal')});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.08});
+els.forEach(function(e){io.observe(e)});
+var h=document.querySelector('header');
+if(h&&!document.getElementById('themeBtn')){var b=document.createElement('button');b.id='themeBtn';b.textContent='☀';b.setAttribute('aria-label','Light / dark mode');
+if(localStorage.getItem('nf-theme')==='light')document.body.classList.add('light');
+b.onclick=function(){document.body.classList.toggle('light');localStorage.setItem('nf-theme',document.body.classList.contains('light')?'light':'dark')};
+h.appendChild(b)}
+}catch(e){}})();
